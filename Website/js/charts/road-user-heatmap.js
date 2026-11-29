@@ -1,6 +1,8 @@
+/* charts/road-user-heatmap.js - State & Territory injury profiles: road-user / crash-type / age heatmap (S4). */
+
 /* S4 - State mix heatmap
  * Question: How does the road-user, crash-type (counterparty) and age mix differ between jurisdictions?
- * Data:     STORY_DATA.state.roadUserMix | state.counterpartyMix | state.ageMix
+ * Data:     D.state.roadUserMix | state.counterpartyMix | state.ageMix
  *           (shareOfT1 = share of the state's T1 total; "Not published" row = n.p. remainder)
  * Options:  opts.mode = "roadUser" | "counterparty" | "age"; opts.sortBy = category or null
  * State categories only: never placed beside national categories (QA M6).
@@ -9,7 +11,7 @@
   const { fmt, C } = U;
   const SHORT = {
     "Car, pick-up truck or van": "Car, pick-up or van",
-    "Non-collision transport accident": "Non-collision",
+    "Non-collision transport accident": "No other vehicle",
     "Fixed or stationary object": "Fixed object",
     "Car occupant": "Car occupant*",
   };
@@ -33,10 +35,10 @@
     if (opts.sortBy && cols.includes(opts.sortBy)) states.sort((a, b) => cell(b, opts.sortBy).shareOfT1 - cell(a, opts.sortBy).shareOfT1);
 
     const note = d3.select(el).append("p").attr("class", "chart-note");
-    note.text("Share of each state's total hospitalisations (Table 1), 2011–2021 pooled. " +
-      (mode === "roadUser" ? "*State category merges car driver, passenger and unknown position. " : "") +
-      (mode === "age" ? "⚠ ACT, Tas and NT: youngest and oldest age shares are understated (n.p. cells). " : "") +
-      "Use Sort by to reorder the rows.");
+    note.text("Share of each state's patients, 2011–2021 combined. " +
+      (mode === "roadUser" ? "*Car occupant = drivers, passengers and people whose seat is unknown. " : "") +
+      (mode === "age" ? "⚠ ACT, Tas and NT: the youngest and oldest age shares read a little low, because some small numbers were withheld. " : "") +
+      "Use Sort by to reorder the states.");
 
     // sort controls as real buttons (keyboard accessible), above the grid
     const sortBar = d3.select(el).append("div").attr("class", "sort-bar").attr("role", "group").attr("aria-label", "Sort rows by column");
@@ -56,15 +58,15 @@
     const color = d3.scaleSequential([0, vmax], d3.interpolateRgb("#FFFFFF", C.navy));
     const act = cell("ACT", "Pedal cyclist"), nt = cell("NT", "Non-collision transport accident");
     const svg = U.svg(scroller.node(), Wc, H,
-      `Heatmap of the ${mode === "age" ? "age" : mode === "counterparty" ? "crash counterparty" : "road-user"} mix of hospitalisations by state of usual residence, as a share of each state's total, 2011 to 2021. ` +
-      (mode === "roadUser" && act ? `ACT pedal cyclists are ${fmt.pct(act.shareOfT1)} of ACT cases. ` : "") +
-      (mode === "counterparty" && nt ? `Non-collision accidents are ${fmt.pct(nt.shareOfT1)} of NT cases. ` : "") +
-      `Unpublished values are shown in a separate Not published column, never as zero.`);
+      `Heatmap of the ${mode === "age" ? "age" : mode === "counterparty" ? "crash type" : "road-user"} mix of patients by the state where they live, as a share of each state's total, 2011 to 2021. ` +
+      (mode === "roadUser" && act ? `ACT pedal cyclists are ${fmt.pct(act.shareOfT1)} of ACT patients. ` : "") +
+      (mode === "counterparty" && nt ? `Crashes with no other vehicle are ${fmt.pct(nt.shareOfT1)} of NT patients. ` : "") +
+      `Numbers withheld for privacy are shown in a separate Not published column, never as zero.`);
     const hatch = U.hatch(svg, "s4-np", "#B8BDC5", C.np);
 
     // axis titles: categories across the top, states down the side
-    const xTitle = { roadUser: "Road user", counterparty: "What the crash involved (counterparty)", age: "Age group" }[mode];
-    U.axisTitle(svg, labW + (Wc - labW) / 2, 14, `${xTitle}: % of the state's hospitalisations`);
+    const xTitle = { roadUser: "Road user", counterparty: "What the crash involved", age: "Age group" }[mode];
+    U.axisTitle(svg, labW + (Wc - labW) / 2, 14, `${xTitle}: % of the state's patients`);
     U.axisTitle(svg, 0, headH - 8, "State", { anchor: "start" });
 
     // column headers (wrap to two lines)
@@ -95,11 +97,11 @@
       .on("pointermove pointerdown", (ev, o) => {
         const cv = cov(o.s);
         U.tip.show(ev, `<div class="tt-title">${U.STATE_NAMES[o.s]}: ${o.c}</div>` +
-          U.tip.row("Share of state total", fmt.pct(o.d.shareOfT1)) +
+          U.tip.row("Share of the state's patients", fmt.pct(o.d.shareOfT1)) +
           U.tip.row("Hospitalisations", fmt.int(o.d.hospitalisations)) +
-          (o.c === "Not published" ? U.tip.row("n.p. cells in this table", fmt.int(cv.npRecords)) : "") +
+          (o.c === "Not published" ? U.tip.row("withheld values in this table", fmt.int(cv.npRecords)) : "") +
           (o.c === "Not published" ? `<div class="tt-note">Cases withheld for small numbers: missing, not zero.</div>` : "") +
-          (mode === "age" && AGE_FLAG.has(o.s) ? `<div class="tt-note">⚠ Youngest and oldest groups understated (n.p. cells).</div>` : ""));
+          (mode === "age" && AGE_FLAG.has(o.s) ? `<div class="tt-note">⚠ Youngest and oldest groups read a little low: some small numbers were withheld.</div>` : ""));
       })
       .on("pointerleave", (ev) => U.tip.hide(ev));
   }

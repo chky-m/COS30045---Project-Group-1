@@ -1,7 +1,9 @@
+/* charts/national.js - National trend (N1). */
+
 /* N1 - Trend
  * Question: How did road-crash hospitalisations change 2011-2021, and which movements are
  *           reporting changes rather than real change?
- * Data:     STORY_DATA.national.halfYearly (default), national.yearly (annual toggle),
+ * Data:     D.national.halfYearly (default), national.yearly (annual toggle),
  *           national.yearly[].deathsPer1000 (secondary panel, 2011-2019 only)
  * Options:  opts.mode = "half" | "annual"
  */
@@ -9,9 +11,9 @@
   const { fmt, C } = U;
 
   const MARKERS = [
-    { date: new Date(2012, 6, 1), label: "Jul 2012: Vic counting change" },
-    { date: new Date(2017, 5, 1), label: "Jun 2017: NSW counting change" },
-    { date: new Date(2020, 6, 1), label: "Jul 2020: death fields end", anchor: "end" },
+    { date: new Date(2012, 6, 1), label: "Jul 2012: Vic counting change", short: "2012: Vic counting" },
+    { date: new Date(2017, 5, 1), label: "Jun 2017: NSW counting change", short: "2017: NSW counting" },
+    { date: new Date(2020, 6, 1), label: "Jul 2020: death records end", short: "2020: death records end", anchor: "end" },
   ];
 
   function series(D, mode) {
@@ -33,7 +35,7 @@
   function render(el, D, opts) {
     const mode = opts.mode || "half";
     const W = opts.width, narrow = U.isNarrow(W);
-    const m = { top: 62, right: narrow ? 12 : 24, bottom: 46, left: narrow ? 44 : 56 };
+    const m = { top: 68, right: narrow ? 12 : 24, bottom: 46, left: narrow ? 44 : 56 };
     const h1 = Math.round(Math.max(240, Math.min(360, W * 0.42)));
     const gap = 92, h2 = 120;
     const H = m.top + h1 + gap + h2 + m.bottom;
@@ -52,7 +54,7 @@
       `Line chart of national road-crash hospitalisations, ${mode === "annual" ? "annual" : "half-yearly"}, 2011 to 2021. ` +
       `Up ${fmt.signed(win["2011-2021"].pctChange)} from ${fmt.int(win["2011-2021"].from)} in 2011 to ${fmt.int(win["2011-2021"].to)} in 2021, ` +
       `flat since 2018 (${fmt.signed(win["2018-2021"].pctChange)}). Dip in the first half of 2020 coincides with COVID-19 restrictions. ` +
-      `A second panel shows deaths in hospital per 1,000 cases, from ${fmt.dec(yr(2011).deathsPer1000)} in 2011 to ${fmt.dec(yr(2019).deathsPer1000)} in 2019, an indicative and uneven series: ` +
+      `A second panel shows deaths in hospital per 1,000 patients, from ${fmt.dec(yr(2011).deathsPer1000)} in 2011 to ${fmt.dec(yr(2019).deathsPer1000)} in 2019, an indicative and uneven series: ` +
       `the 2011–2016 average is ${fmt.dec(avgA)} and the 2017–2019 average ${fmt.dec(avgB)}, with the largest step coinciding with the NSW counting change in June 2017.`);
 
     const x = d3.scaleTime().domain([new Date(2011, 0, 1), new Date(2022, 0, 1)]).range([0, iw]);
@@ -66,19 +68,19 @@
     U.styleAxis(g.append("g").attr("transform", `translate(0,${h1})`)
       .call(d3.axisBottom(x).ticks(d3.timeYear.every(narrow ? 2 : 1)).tickFormat(d3.timeFormat(narrow ? "'%y" : "%Y")).tickSizeOuter(0)));
     g.append("text").attr("class", "axis-title").attr("x", -m.left + 4).attr("y", -m.top + 12)
-      .text(mode === "annual" ? "Hospitalisations per year" : "Hospitalisations per half-year");
-    U.axisTitle(g, iw / 2, h1 + 36, mode === "annual" ? "Year" : "Half-year (Jan–Jun, Jul–Dec)");
+      .text(mode === "annual" ? "Hospitalisations per year" : "Hospitalisations every six months");
+    U.axisTitle(g, iw / 2, h1 + 36, mode === "annual" ? "Year" : "Six-month periods (Jan–Jun, Jul–Dec)");
 
-    // break markers (labels stacked in the top margin)
+    // break markers: labels stacked in the top margin, one row each. Each dashed line starts at
+    // its own label, and all lines are drawn before any label, so no line runs through a label.
+    const labelY = (i) => -38 + i * 16;
+    MARKERS.forEach((mk, i) => g.append("line").attr("x1", x(mk.date)).attr("x2", x(mk.date))
+      .attr("y1", labelY(i) + 4).attr("y2", h1).attr("stroke", C.annot).attr("stroke-dasharray", "4 3"));
     MARKERS.forEach((mk, i) => {
-      const mx = x(mk.date);
-      const mg = g.append("g");
-      mg.append("line").attr("x1", mx).attr("x2", mx).attr("y1", -24).attr("y2", h1)
-        .attr("stroke", C.annot).attr("stroke-dasharray", "4 3");
-      const anchor = mk.anchor || (mx > iw * 0.5 ? "end" : "start");
-      U.textBg(mg.append("text").attr("class", "annot").attr("x", mx + (anchor === "end" ? -4 : 4))
-        .attr("y", -30 + i * 13).attr("text-anchor", anchor)
-        .text("⚠ " + (narrow ? mk.label.replace(" counting change", " change") : mk.label)));
+      const mx = x(mk.date), anchor = mk.anchor || (mx > iw * 0.5 ? "end" : "start");
+      U.textBg(g.append("text").attr("class", "annot").attr("x", mx + (anchor === "end" ? -4 : 4))
+        .attr("y", labelY(i)).attr("text-anchor", anchor)
+        .text("⚠ " + (narrow ? mk.short : mk.label)));
     });
 
     // line
@@ -98,7 +100,7 @@
     const covidPct = fmt.signed(((hv("2020 H1") - hv("2019 H1")) / hv("2019 H1")) * 100);
     const covidLines = mode === "annual"
       ? (narrow ? ["2020 dip coincides", "with COVID-19 restrictions"] : ["2020 dip coincides with COVID-19 restrictions"])
-      : (narrow ? [`H1 2020 dip (${covidPct})`, "coincides with COVID-19", "restrictions"]
+      : (narrow ? [`Early-2020 dip (${covidPct})`, "coincides with COVID-19", "restrictions"]
                 : [`Jan–Jun 2020 dip (${covidPct} vs Jan–Jun 2019)`, "coincides with COVID-19 restrictions"]);
     U.textBg(U.note(g, dx - 18, dy + 46, covidLines, "end"));
 
@@ -132,9 +134,9 @@
       .map((d) => ({ date: new Date(d.year, 6, 1), year: d.year, v: d.deathsPer1000, n: d.diedCases }));
     const y2 = d3.scaleLinear().domain([0, 9]).range([h2, 0]);
     g2.append("text").attr("class", "panel-title").attr("x", -m.left + 4).attr("y", -26)
-      .text("Deaths in hospital per 1,000 cases");
+      .text("Deaths in hospital per 1,000 patients");
     g2.append("text").attr("class", "annot").attr("x", -m.left + 4).attr("y", -11)
-      .text("Indicative; uneven series. Full years 2011–2019 only.");
+      .text("A rough guide only: full years 2011–2019.");
     g2.append("g").attr("class", "grid").call(d3.axisLeft(y2).ticks(3).tickSize(-iw).tickFormat(""))
       .call((s) => s.select(".domain").remove());
     U.styleAxis(g2.append("g").call(d3.axisLeft(y2).ticks(3)));
@@ -158,7 +160,7 @@
     pts.append("circle").attr("r", 3.5).attr("fill", C.crimson).attr("stroke", "#fff").attr("stroke-width", 1.5);
     pts.append("circle").attr("r", 12).attr("fill", "transparent")
       .on("pointermove pointerdown", (ev, d) => U.tip.show(ev, `<div class="tt-title">${d.year}</div>` +
-        U.tip.row("Deaths per 1,000 cases", fmt.dec(d.v, 1)) + U.tip.row("Deaths in hospital (n)", fmt.int(d.n))))
+        U.tip.row("Deaths per 1,000 patients", fmt.dec(d.v, 1)) + U.tip.row("Deaths in hospital", fmt.int(d.n))))
       .on("pointerleave", (ev) => U.tip.hide(ev));
     // endpoint labels + "no data" note
     [dd[0], dd[dd.length - 1]].forEach((d, i) => g2.append("text").attr("class", "value-label sev")
@@ -176,13 +178,13 @@
           { key: "year", label: "Year" },
           { key: "hospitalisations", label: "Hospitalisations", num: true, fmt: fmt.int },
           { key: "diedCases", label: "Deaths in hospital", num: true, fmt: (v) => (v == null ? "not available" : fmt.int(v)) },
-          { key: "deathsPer1000", label: "Deaths per 1,000 cases", num: true, fmt: (v) => (v == null ? "not available" : fmt.dec(v, 2)) },
+          { key: "deathsPer1000", label: "Deaths per 1,000 patients", num: true, fmt: (v) => (v == null ? "not available" : fmt.dec(v, 2)) },
         ],
         rows: D.national.yearly,
       };
     }
     return {
-      caption: "National hospitalisations by half-year, with deaths in hospital where available",
+      caption: "National hospitalisations every six months, with deaths in hospital where available",
       columns: [
         { key: "period", label: "Half-year" },
         { key: "hospitalisations", label: "Hospitalisations", num: true, fmt: fmt.int },

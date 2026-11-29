@@ -1,5 +1,7 @@
+/* charts/motorcyclists.js - First Nations road user and crash type, led by the motorcyclist shift (F4). */
+
 /* F4 - First Nations vs non-Indigenous: did the road-user (or crash-type) mix shift 2011 -> 2021?
- * Data:  STORY_DATA.firstNations.{roadUserMix, counterpartyMix} rows {population, year, category, hospitalisations, share}
+ * Data:  D.firstNations.{roadUserMix, counterpartyMix} rows {population, year, category, hospitalisations, share}
  * Chart: 100% stacked horizontal bars, one per population and year (four bars). The focus category
  *        (the headline's) sits first, on the 0% edge, so its 2011 and 2021 widths share a baseline.
  *        Light bands join each category's 2011 and 2021 segments, so a widening slice is easy to see.
@@ -15,17 +17,17 @@
   const SCHEMES = {
     roadUser: {
       key: "roadUserMix", order: "roadUserOrder", noun: "road user",
-      title: "Share of hospitalisations by road user (%)",
+      title: "Share of patients by road user (%)",
       colors: RC, focus: "Motorcyclist",
       label: (c) => c,
-      note: (c) => (c === "Other" ? "Total minus the four main groups: bus, heavy vehicle, van and other or unknown road users, including cells not published." : ""),
+      note: (c) => (c === "Other" ? "Everyone else: bus, truck and van occupants and unknown road users, including small numbers withheld for privacy." : ""),
     },
     counterparty: {
       key: "counterpartyMix", order: "counterpartyOrder", noun: "crash type",
-      title: "Share of hospitalisations by what the crash involved (%)",
+      title: "Share of patients by what the crash involved (%)",
       colors: { "Car, pick-up truck or van": "#0072B2", "Non-collision transport accident": "#CC79A7", "Fixed or stationary object": "#8C6D31", Other: "#8C8C8C" },
       focus: "Non-collision transport accident",
-      label: (c) => ({ "Car, pick-up truck or van": "Car, pick-up or van", "Non-collision transport accident": "Non-collision", "Fixed or stationary object": "Fixed object" }[c] || c),
+      label: (c) => ({ "Car, pick-up truck or van": "Car, pick-up or van", "Non-collision transport accident": "No other vehicle", "Fixed or stationary object": "Fixed object" }[c] || c),
       note: () => "",
     },
   };
