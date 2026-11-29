@@ -1,6 +1,8 @@
+/* charts/age-sex.js - National age and sex (N4). */
+
 /* N4 - Age and sex
  * Question: Who carries the volume of hospitalisations, and who carries the severity?
- * Data:     STORY_DATA.national.ageSex (male/female hospitalisations 2011-2021),
+ * Data:     D.national.ageSex (male/female hospitalisations 2011-2021),
  *           national.ageSeverity (deathsPer1000 2011-2019, deaths2011_2019, bedDaysPerCase1520)
  * Layout:   diverging bars (male left, female right) + aligned dot strip of deaths per 1,000.
  */
@@ -15,7 +17,7 @@
     U.legend(el, [
       { label: "Male", color: C.male },
       { label: "Female", color: C.female },
-      { label: "Deaths in hospital per 1,000 cases", color: C.crimson, shape: "dot" },
+      { label: "Deaths in hospital per 1,000 patients", color: C.crimson, shape: "dot" },
     ]);
 
     const rowH = narrow ? 34 : 40, ageW = narrow ? 50 : 56;
@@ -27,9 +29,9 @@
     const H = m.top + rowH * data.length + m.bottom;
     const a75 = sev["75+"];
     const svg = U.svg(el, W, H,
-      `Diverging bar chart of hospitalisations by age group and sex, 2011 to 2021, with a dot strip of deaths in hospital per 1,000 cases. ` +
+      `Diverging bar chart of hospitalisations by age group and sex, 2011 to 2021, with dots showing deaths in hospital per 1,000 patients. ` +
       `Males are ${fmt.pct(D.national.sexSeverity.find((d) => d.category === "Male").shareHospitalisations, 0)} of hospitalisations. People aged 75 and over are ${fmt.pct(a75.shareCases2011_2019)} of cases but ${fmt.pct(a75.shareDeaths2011_2019)} of deaths in hospital, ` +
-      `at ${fmt.dec(a75.deathsPer1000)} deaths per 1,000 cases.`);
+      `at ${fmt.dec(a75.deathsPer1000)} deaths per 1,000 patients.`);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
     const maxV = d3.max(data, (d) => Math.max(d.male, d.female));
     const xm = d3.scaleLinear().domain([0, maxV]).nice().range([half, 0]);
@@ -41,7 +43,7 @@
     // headers
     g.append("text").attr("class", "panel-title").attr("x", half).attr("y", -22).attr("text-anchor", "end").text("← Male");
     g.append("text").attr("class", "panel-title").attr("x", half + ageW).attr("y", -22).text("Female →");
-    g.append("text").attr("class", "panel-title").attr("x", barsW + gapW).attr("y", -22).text(narrow ? "Deaths /1,000" : "Deaths per 1,000 cases");
+    g.append("text").attr("class", "panel-title").attr("x", barsW + gapW).attr("y", -22).text(narrow ? "Deaths /1,000" : "Deaths per 1,000 patients");
     g.append("text").attr("class", "annot").attr("x", barsW + gapW).attr("y", -8).text("2011–2019");
     U.axisTitle(g, half + ageW / 2, -8, "Age group");
 
@@ -53,7 +55,7 @@
       .call(d3.axisBottom(xs).ticks(3).tickSize(-ih).tickFormat("")).call((s) => s.select(".domain").remove());
     U.styleAxis(g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(xs).ticks(3)));
     U.axisTitle(g, half + ageW / 2, ih + 32, "Hospitalisations, 2011–2021");
-    U.axisTitle(g, barsW + gapW + stripW / 2, ih + 32, narrow ? "Deaths /1,000 cases" : "Deaths per 1,000 cases");
+    U.axisTitle(g, barsW + gapW + stripW / 2, ih + 32, narrow ? "Deaths per 1,000" : "Deaths per 1,000 patients");
 
     const row = g.append("g").selectAll("g").data(data).join("g").attr("class", "age-row");
     row.append("rect").attr("class", "row-bg").attr("x", -m.left).attr("width", W).attr("y", (d) => y(d.age) - (rowH - y.bandwidth()) / 2)
@@ -79,25 +81,25 @@
       U.tip.show(ev, `<div class="tt-title">Age ${d.age}</div>` +
         U.tip.row("Male", fmt.int(d.male), C.male) + U.tip.row("Female", fmt.int(d.female), C.female) +
         U.tip.row("Male : female", `${fmt.dec(d.ratio, 2)} : 1`) +
-        U.tip.row("Deaths per 1,000 cases", fmt.dec(d.sev.deathsPer1000), C.crimson) +
-        U.tip.row("Deaths in hospital (n)", fmt.int(d.sev.deaths2011_2019)) +
-        U.tip.row("Bed days per case*", fmt.dec(d.sev.bedDaysPerCase1520, 1)) +
-        `<div class="tt-note">Counts 2011–2021; deaths 2011–2019; *bed days Jul 2015–Jun 2020.</div>`);
+        U.tip.row("Deaths per 1,000 patients", fmt.dec(d.sev.deathsPer1000), C.crimson) +
+        U.tip.row("Deaths in hospital", fmt.int(d.sev.deaths2011_2019)) +
+        U.tip.row("Days in hospital per stay*", fmt.dec(d.sev.bedDaysPerCase1520, 1)) +
+        `<div class="tt-note">Counts 2011–2021; deaths 2011–2019; *days in hospital Jul 2015–Jun 2020.</div>`);
     }).on("pointerleave", (ev) => { row.classed("dim", false); U.tip.hide(ev); });
   }
 
   function table(D) {
     const sev = Object.fromEntries(D.national.ageSeverity.map((d) => [d.category, d]));
     return {
-      caption: "Hospitalisations by age and sex (2011–2021) and severity by age (deaths 2011–2019)",
+      caption: "Patients by age and sex (2011–2021) and deaths in hospital by age (2011–2019)",
       columns: [
         { key: "age", label: "Age" },
         { key: "male", label: "Male (2011–2021)", num: true, fmt: fmt.int },
         { key: "female", label: "Female (2011–2021)", num: true, fmt: fmt.int },
-        { key: "share", label: "% of cases (2011–2019)", num: true, fmt: (v) => fmt.pct(v) },
+        { key: "share", label: "% of patients (2011–2019)", num: true, fmt: (v) => fmt.pct(v) },
         { key: "shareD", label: "% of deaths (2011–2019)", num: true, fmt: (v) => fmt.pct(v) },
-        { key: "rate", label: "Deaths per 1,000 (2011–2019)", num: true, fmt: (v) => fmt.dec(v) },
-        { key: "bd", label: "Bed days per case (Jul 2015–Jun 2020)", num: true, fmt: (v) => fmt.dec(v, 2) },
+        { key: "rate", label: "Deaths per 1,000 patients (2011–2019)", num: true, fmt: (v) => fmt.dec(v) },
+        { key: "bd", label: "Days in hospital per stay (Jul 2015–Jun 2020)", num: true, fmt: (v) => fmt.dec(v, 2) },
       ],
       rows: D.national.ageSex.map((d) => ({ ...d, share: sev[d.age].shareCases2011_2019, shareD: sev[d.age].shareDeaths2011_2019,
         rate: sev[d.age].deathsPer1000, bd: sev[d.age].bedDaysPerCase1520 })),

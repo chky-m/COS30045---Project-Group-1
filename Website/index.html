@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/charts.css">
 </head>
 <body>
 <a class="skip-link" href="#national">Skip to the charts</a>
@@ -18,7 +19,6 @@
     <a class="brand" href="#overview">Who Ends Up in Hospital?</a>
     <ul>
       <li><a href="#overview" class="btn-overview">Overview</a></li>
-      <li class="nav-ds" aria-hidden="true">Datasets</li>
       <li><a href="#national">National</a></li>
       <li><a href="#state">State &amp; Territory</a></li>
       <li><a href="#first-nations">First Nations</a></li>
@@ -101,8 +101,9 @@
   <article class="chart-block wide" id="n1">
     <div class="wrap">
       <p class="kicker">N1 · National</p>
-      <h3 class="chart-headline">Hospitalisations rose about 16% over the decade, then flattened after 2017</h3>
-      <p class="chart-desc">National road-crash hospitalisations per half-year (or per year, with the toggle), 2011–2021. Dashed rules mark reporting changes. The lower panel shows deaths in hospital per 1,000 cases for the full years with death data (2011–2019), with period averages either side of the NSW change.</p>
+      <p class="chart-q">Are more people ending up in hospital after road crashes?</p>
+      <h3 class="chart-headline">Hospitalisations rose <span data-stat="g1121"></span> over the decade, then levelled off after 2017</h3>
+      <p class="chart-desc">The top line counts road-crash hospital stays every six months; switch to yearly totals if you prefer. Dashed lines mark changes in how patients are counted or recorded. The lower panel shows how many patients died in hospital out of every 1,000.</p>
       <div class="controls" data-chart="n1" role="group" aria-label="Time resolution">
         <button type="button" data-opt="mode" data-value="half">Half-yearly</button>
         <button type="button" data-opt="mode" data-value="annual">Annual</button>
@@ -113,20 +114,19 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-n1"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Hospitalisations went from <span data-stat="h2011"></span> in 2011 to a peak of <span data-stat="h2019"></span> in 2019 and <span data-stat="h2021"></span> in 2021 (<span data-stat="g1121"></span>). Almost all of the growth came before 2017: <span data-stat="g1216"></span> over 2012–2016, a window with no reporting change, against <span data-stat="g1821"></span> over 2018–2021. The only sharp fall is January–June 2020 (<span data-stat="covidH1"></span> on the same half of 2019), which coincides with COVID-19 restrictions. It was short-lived: July–December 2020 (<span data-stat="h2020H2"></span>) and January–June 2021 (<span data-stat="h2021H1"></span>) were the two highest half-years on record.</p>
-        <p>Deaths in hospital per 1,000 cases fell from <span data-stat="dr2011"></span> to <span data-stat="dr2019"></span> between 2011 and 2019, but not smoothly: 2016 had <span data-stat="d2016"></span> deaths, the most in the series, and the largest step, 2016 to 2017 (<span data-stat="dr2016"></span> to <span data-stat="dr2017"></span>), coincides with the NSW counting change. Read it as an indicative series, not a clean decline.</p>
+        <p>About <span data-stat="h2011"></span> people were hospitalised in 2011 and <span data-stat="h2021"></span> in 2021. Nearly all of that growth came before 2017; since then the numbers have barely moved. The one sharp dip, in early 2020, lines up with COVID-19 lockdowns and was gone within months.</p>
+        <p>Fewer patients die in hospital than a decade ago, though part of that drop comes from the change in how NSW counts patients in 2017.</p>
       </div>
-      <aside class="caveat" aria-label="Caveat">
-        <strong>Read with care.</strong> These are counts, not population rates. The Victorian (Jul 2012) and NSW (Jun 2017) changes both <em>reduce</em> recorded admissions; the data dictionary estimates the Victorian change lowered the 2012 national count by about 2.8%. Death fields end in June 2020, and July 2020 is treated as a soft break in the series.
-      </aside>
+      <aside class="caveat" aria-label="Caveat"><strong>Read with care.</strong> These are counts of hospital stays, not rates per person. Victoria (2012) and NSW (2017) changed which emergency patients they count as admitted, which lowered their numbers. Death records stop in mid-2020.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="n2">
     <div class="wrap">
       <p class="kicker">N2 · National · Road users</p>
+      <p class="chart-q">Which kinds of road users are behind the rise?</p>
       <h3 class="chart-headline">Cyclist hospitalisations rose <span data-stat="cyc1121"></span> since 2011, faster than any other road user</h3>
-      <p class="chart-desc">Annual hospitalisations by road user, indexed so that 2011 = 100. Cyclists are highlighted; hover any line, or choose a road user below, to bring it forward.</p>
+      <p class="chart-desc">Each line follows one type of road user, starting from the same point in 2011 so their growth is easy to compare. Cyclists are highlighted; pick another road user, or switch to the raw counts.</p>
       <div class="controls" data-chart="n2" role="group" aria-label="Measure">
         <button type="button" data-opt="mode" data-value="index">Indexed (2011 = 100)</button>
         <button type="button" data-opt="mode" data-value="count">Counts</button>
@@ -135,18 +135,19 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-n2"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Pedal-cyclist hospitalisations rose from <span data-stat="cyc2011"></span> to <span data-stat="cyc2021"></span> (<span data-stat="cyc1121"></span>), and the rise holds inside the windows that avoid reporting changes: <span data-stat="cyc1216"></span> over 2012–2016 and <span data-stat="cyc1821"></span> over 2018–2021. In January–June 2020, cyclists were the only major group to rise (<span data-stat="cycCovid"></span> on the same half of 2019) while pedestrians fell <span data-stat="pedCovid"></span>.</p>
-        <p>The pedestrian fall over the decade (<span data-stat="ped1121"></span>) is mostly 2020–21: from 2011 to 2019 it was only <span data-stat="ped1119"></span>. Pedestrians are a severity story, not a volume story, as the next chart shows.</p>
+        <p>Cyclists stand out: about half again as many were hospitalised in 2021 as in 2011, and they kept rising even during the 2020 lockdowns, when most other groups fell.</p>
+        <p>Pedestrian numbers dropped, mostly in 2020 and 2021. Pedestrians matter for a different reason: they are far more likely to die, as the next chart shows.</p>
       </div>
-      <aside class="caveat"><strong>No exposure data.</strong> We do not know how many people ride or how far, so this does not show cycling becoming more dangerous. More people riding is an equally plausible explanation. "Other" = car occupants with unknown position, heavy-vehicle, bus and pick-up/van occupants, and other or unknown road users.</aside>
+      <aside class="caveat"><strong>We don't know how much people ride.</strong> More people cycling could explain the rise just as well as cycling becoming more dangerous. "Other" groups car occupants with an unknown seat, truck, bus and van occupants, and unknown road users.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="n3">
     <div class="wrap">
       <p class="kicker">N3 · National · Severity</p>
-      <h3 class="chart-headline">Pedestrians are 1 in 14 cases but 1 in 4 deaths in hospital</h3>
-      <p class="chart-desc">For each group, the open navy ring is its share of hospitalised cases and the filled crimson dot its share of deaths in hospital (within 30 days of admission), 2011–2019. The arrow points from cases to deaths: the longer it is, the bigger the mismatch. Groups with more of the deaths than of the cases come first, then those with fewer; each part is sorted by the size of the gap.</p>
+      <p class="chart-q">Are the people hurt most often also the ones most likely to die?</p>
+      <h3 class="chart-headline">Pedestrians are 1 in 14 patients but 1 in 4 deaths in hospital</h3>
+      <p class="chart-desc">For each group, the open ring is its share of hospital patients and the filled dot its share of deaths in hospital. The longer the arrow between them, the bigger the gap. Groups that make up more of the deaths come first.</p>
       <div class="callout-stat sev"><span class="big cases"><span data-stat="pedCases"></span></span> of cases <span class="dot" aria-hidden="true">·</span> <span class="big deaths"><span data-stat="pedDeaths"></span></span> of deaths in hospital <span class="who">Pedestrians, 2011–2019</span></div>
       <div class="controls" data-chart="n3" role="group" aria-label="Grouping">
         <button type="button" data-opt="mode" data-value="roadUser">Road user</button>
@@ -156,40 +157,42 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-n3"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Pedestrians record <span data-stat="pedRate"></span> deaths in hospital per 1,000 cases (<span data-stat="pedN"></span> deaths). Cyclists are the mirror image: <span data-stat="cycCases"></span> of cases but <span data-stat="cycDeaths"></span> of deaths. In the counterparty view, crashes with a heavy vehicle or bus are <span data-stat="hvCases"></span> of cases but <span data-stat="hvDeaths"></span> of deaths (<span data-stat="hvRate"></span> per 1,000). The pattern is consistent with being unprotected, and with the size of the other vehicle, mattering for severity.</p>
+        <p>Pedestrians, and people hit by a truck or bus, are a small part of hospital patients but a much larger part of hospital deaths. Cyclists are the opposite: many are hospitalised, few die. Having no protection, or being hit by something much bigger, is what makes a crash deadly.</p>
       </div>
-      <aside class="caveat"><strong>Deaths means deaths in hospital within 30 days of admission</strong>, 2011–2019 only; deaths at the scene are not in this data. Groups with fewer than 30 deaths are greyed because their rates are unstable (the train category rests on 17 deaths). Bed days in the tooltip cover July 2015 – June 2020 only and are not length of stay. "Other" includes car occupants with unknown position (see Methods).</aside>
+      <aside class="caveat"><strong>Deaths in hospital only.</strong> These are deaths within 30 days of admission, 2011–2019; deaths at the crash scene are not in this data. Groups with fewer than 30 deaths are greyed because their figures are too small to compare.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="n4">
     <div class="wrap">
       <p class="kicker">N4 · National · Age and sex</p>
-      <h3 class="chart-headline">Two in three hospitalisations are male; people aged 75+ are 6% of cases but 29% of deaths in hospital</h3>
-      <p class="chart-desc">Hospitalisations by age group, males to the left and females to the right (2011–2021). The dot strip on the right shows deaths in hospital per 1,000 cases for each age group (2011–2019).</p>
+      <p class="chart-q">Who gets hurt, and who is hurt worst?</p>
+      <h3 class="chart-headline">Two in three patients are male, and people aged 75 and over are <span data-stat="a75Cases"></span> of patients but <span data-stat="a75Deaths"></span> of deaths in hospital</h3>
+      <p class="chart-desc">Bars show patients by age group, males on the left and females on the right. The dots on the right show how many patients in each age group died in hospital, out of every 1,000.</p>
       <div class="callout-stat sev"><span class="who">Age 75+</span> <span class="big cases"><span data-stat="a75Cases"></span></span> of cases <span class="dot" aria-hidden="true">·</span> <span class="big deaths"><span data-stat="a75Deaths"></span></span> of deaths in hospital</div>
       <div class="chart" id="chart-n4" data-chart="n4"></div><p class="chart-source">Source: BITRE national hospitalised injuries file (Cause of injury = Traffic), AIHW National Hospital Morbidity Database, September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-n4"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Males are <span data-stat="male"></span> of hospitalisations. The gap is widest among children and teenagers aged 8–16 (<span data-stat="ratio816"></span> males per female) and disappears at 75+ (<span data-stat="ratio75"></span>). Severity climbs steeply with age: <span data-stat="a6574Rate"></span> deaths per 1,000 at 65–74 and <span data-stat="a75Rate"></span> at 75+, about six times the rate for ages 40–64 (<span data-stat="a4064Rate"></span>). Patients aged 75+ also use <span data-stat="a75Bd"></span> bed days per case (July 2015 – June 2020).</p>
+        <p>Young males dominate the numbers: among children and teenagers, boys are hurt more than twice as often as girls. Older people are hurt less often but far more seriously. Patients aged 75 and over die in hospital about six times as often as middle-aged patients, and they stay longer.</p>
       </div>
-      <aside class="caveat"><strong>Counts reflect population size and travel.</strong> This data has no population denominator, so it cannot say whether any age group is more likely, per person, to be hospitalised. The severity rates are per 1,000 cases, not per person. 15 cases with sex recorded as intersex, indeterminate or missing, and 1 with missing age, are excluded.</aside>
+      <aside class="caveat"><strong>Counts follow population size.</strong> Without population figures, this cannot show which age group is most at risk per person. A handful of records with no sex or age recorded are left out.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="n5">
     <div class="wrap">
       <p class="kicker">N5 · National · Remoteness</p>
+      <p class="chart-q">Does where you live change who gets hurt?</p>
       <h3 class="chart-headline">Cyclists are <span data-stat="cycCity"></span> of major-city patients but only <span data-stat="cycRemote"></span> of remote patients</h3>
-      <p class="chart-desc">Road-user mix of hospitalisations by the remoteness of the patient's <strong>usual residence</strong> (not where the crash happened), 2011–2021. Beside each bar: deaths in hospital per 1,000 cases and bed days per case.</p>
+      <p class="chart-desc">Each bar splits the patients from one type of area by road user. Area means where the patient lives, not where the crash happened. Beside each bar: how many died in hospital out of every 1,000, and the average days in hospital.</p>
       <div class="chart" id="chart-n5" data-chart="n5"></div><p class="chart-source">Source: BITRE national hospitalised injuries file (Cause of injury = Traffic), AIHW National Hospital Morbidity Database, September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-n5"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Patients who live in remote areas are more often car passengers (<span data-stat="paxRemote"></span> vs <span data-stat="paxCity"></span> in major cities) and far less often cyclists (<span data-stat="cycRemote"></span> vs <span data-stat="cycCity"></span>). Patients living in regional areas die in hospital more often (<span data-stat="regRate"></span> vs <span data-stat="cityRate"></span> per 1,000) and use more bed days per case (<span data-stat="regBd"></span> vs <span data-stat="cityBd"></span>); remote residents' rate (<span data-stat="remRate"></span>) matches major cities, so severity does not simply rise with remoteness. Patients with no recorded residence are a small group (<span data-stat="missCases"></span> of cases) with a high share of deaths (<span data-stat="missDeaths"></span>; <span data-stat="missRate"></span> per 1,000), so they stay in view.</p>
+        <p>City patients are often cyclists; patients from remote areas are more often car passengers. Regional patients are more likely to die in hospital, and stay longer, than city patients. Remote patients fare no worse than city ones, so severity does not simply rise with distance.</p>
       </div>
-      <aside class="caveat"><strong>Residence, not crash site.</strong> There is no population denominator in our files, so these are mixes and within-group rates, not rates per person. "Other" includes car occupants with unknown position (see Methods).</aside>
+      <aside class="caveat"><strong>Where people live, not where they crashed.</strong> With no population figures, these are mixes within each area, not risk per person. A small group with no recorded address has a high death rate, so it stays in the chart.</aside>
     </div>
   </article>
 
@@ -209,7 +212,7 @@
   </div>
   <div class="state-bar" role="region" aria-label="State selector">
     <div class="wrap">
-      <p class="banner"><span aria-hidden="true">⚠</span> <strong>Counts, not rates.</strong> <span class="banner-full">State = patient's state of usual residence. NSW (from Jun 2017) and Victoria (from Jul 2012) changed how emergency-department-only cases are counted.</span><span class="banner-short">By usual residence; NSW and Vic counting changes.</span></p>
+      <p class="banner"><span aria-hidden="true">⚠</span> <strong>Counts, not rates.</strong> <span class="banner-full">Each state means where patients live. Victoria (mid-2012) and NSW (mid-2017) changed which emergency patients they count.</span><span class="banner-short">States are where patients live; Vic and NSW counting changes.</span></p>
       <div class="state-picker">
         <span class="sort-label" id="state-label">Highlight a state:</span>
         <div id="state-buttons" class="chips" role="group" aria-labelledby="state-label"></div>
@@ -223,8 +226,9 @@
   <article class="chart-block wide" id="s1">
     <div class="wrap">
       <p class="kicker">S1 · State · Growth</p>
-      <h3 class="chart-headline">Queensland grew fastest since 2018 (<span data-stat="qld1821"></span>), and grew in every comparable window</h3>
-      <p class="chart-desc">Percentage change in annual hospitalisations by state of usual residence. Tiles sit in roughly geographic positions. Choose a comparison window; 2018–2021 is the default because no state changed its counting rules during this window. Hover a tile or bar for counts; click to highlight a state.</p>
+      <p class="chart-q">Which states are growing fastest?</p>
+      <h3 class="chart-headline">Queensland grew fastest since 2018 (<span data-stat="qld1821"></span>), and kept growing in every period we can compare</h3>
+      <p class="chart-desc">Each tile is a state, placed roughly where it sits on the map and coloured by how much its hospitalisations changed: red for rises, blue for falls. The bars rank the same changes. 2018–2021 is shown first because no state changed its counting rules in that period. Click a state to follow it through this section.</p>
       <div class="controls" data-chart="s1" role="group" aria-label="Comparison window">
         <button type="button" data-opt="window" data-value="2018-2021">2018–2021</button>
         <button type="button" data-opt="window" data-value="2012-2016">2012–2016</button>
@@ -236,17 +240,18 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-s1"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Queensland grew <span data-stat="qld1821"></span> over 2018–2021, <span data-stat="qld1216"></span> over 2012–2016 and <span data-stat="qld1121"></span> over the decade. Since 2018 the spread among the larger states runs from Queensland down to NSW (<span data-stat="nsw1821"></span>). The NT's <span data-stat="nt1821"></span> reflects an unusually high 2018 (<span data-stat="nt2018"></span> hospitalisations), so read it with care. Over 2011–2021, NSW (<span data-stat="nsw1121"></span>) and Victoria (<span data-stat="vic1121"></span>) cross their reporting changes: from 2013, after its change, Victoria grew <span data-stat="vic1321"></span>.</p>
+        <p>Queensland rose in every period, and by about two-thirds across the decade. NSW fell, but much of that fall comes from its 2017 counting change. The Northern Territory's fall since 2018 starts from an unusually high year, so read it with care.</p>
       </div>
-      <aside class="caveat"><strong>Change in counts, not rates.</strong> Population growth differs by state and is not adjusted for. Small bases (NT 456 and Tas 493 in 2011) make percentages jumpy.</aside>
+      <aside class="caveat"><strong>Change in counts, not rates.</strong> Population grew at different speeds in each state, and that is not taken into account. The Northern Territory and Tasmania start from small numbers, so their percentages swing more.</aside>
     </div>
   </article>
 
   <article class="chart-block wide" id="s2">
     <div class="wrap">
       <p class="kicker">S2 · State · Half-yearly</p>
+      <p class="chart-q">Which rises and falls are real, and which come from counting changes?</p>
       <h3 class="chart-headline">Victoria fell <span data-stat="vicDrop12"></span> in one half-year when it changed its counting rules in 2012</h3>
-      <p class="chart-desc">Hospitalisations per half-year for each state of usual residence, 2011–2021. Hatched areas are affected by a reporting change. Hover a panel to line up the same half-year across all eight.</p>
+      <p class="chart-desc">One small chart per state, every six months from 2011 to 2021. Striped areas are affected by a counting change. Hover any chart to line up the same six months across all states.</p>
       <div class="controls" data-chart="s2" role="group" aria-label="Y-scale">
         <button type="button" data-opt="scale" data-value="own">Own scale</button>
         <button type="button" data-opt="scale" data-value="shared">Shared scale</button>
@@ -257,35 +262,37 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-s2"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>NSW steps down in the first half of 2018 after its June 2017 change to emergency-department admission policy, so much of its "decline" is a counting change. Victoria drops sharply in the second half of 2012 after excluding ED-only cases, then climbs to its highest annual total in 2018 (<span data-stat="vic2018"></span>) and stays high, apart from the early-2020 dip. The small territories swing from one half-year to the next, so no single period should be over-read.</p>
+        <p>The sudden drops in Victoria (2012) and NSW (2018) happen exactly when those states changed which emergency patients they count, so they are not real falls in injuries. After its drop, Victoria climbed back to its highest totals. The small territories jump up and down from one half-year to the next, so no single period should be over-read.</p>
       </div>
-      <aside class="caveat"><strong>Check the scale.</strong> With own scales, panel heights are not comparable between states. The early-2020 dip appears in several states; it coincides with COVID-19 restrictions, which are external context, not a finding of this data.</aside>
+      <aside class="caveat"><strong>Check the scale.</strong> With "Own scale" each state's chart is stretched to fit, so heights can't be compared between states; switch to "Shared scale" to compare them. The early-2020 dip in several states lines up with COVID-19 lockdowns.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="s3">
     <div class="wrap">
       <p class="kicker">S3 · State · Cyclists</p>
+      <p class="chart-q">Is the rise in cyclist injuries happening everywhere?</p>
       <h3 class="chart-headline">Cyclist hospitalisations rose in every state and territory, from <span data-stat="waCyc"></span> in WA to <span data-stat="actCyc"></span> in the ACT</h3>
-      <p class="chart-desc">Change in pedal-cyclist hospitalisations from 2011 to 2021 by state of usual residence. Hover a bar for counts; the state chosen above is highlighted.</p>
+      <p class="chart-desc">Each bar shows how much cyclist hospitalisations changed in one state between 2011 and 2021. The state you picked above is highlighted.</p>
       <div class="chart" id="chart-s3" data-chart="s3"></div><p class="chart-source">Source: BITRE State &amp; Territory hospitalised injuries workbook (Tables 1–5, six-monthly), September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-s3"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>The national cyclist increase appears in every jurisdiction, not just one or two.</p>
+        <p>Yes. The national rise in cyclist injuries shows up in every state and territory, so it is not driven by one or two places. In the ACT, the number more than doubled.</p>
       </div>
-      <aside class="caveat"><strong>⚠ NSW and Victoria</strong> cross reporting changes that may affect road users unevenly, so their mix can shift for counting reasons. Tasmania (73) and the NT (62) start from small 2011 bases.</aside>
+      <aside class="caveat"><strong>NSW and Victoria</strong> changed their counting rules during this period, which may affect some road users more than others. Tasmania and the Northern Territory start from small numbers.</aside>
     </div>
   </article>
 
   <article class="chart-block wide" id="s4">
     <div class="wrap">
       <p class="kicker">S4 · State · Injury profile</p>
-      <h3 class="chart-headline">Every jurisdiction has its own injury profile: cyclists are <span data-stat="actCycShare"></span> of ACT cases, against <span data-stat="cycShareMin"></span>–<span data-stat="cycShareMax"></span> elsewhere</h3>
-      <p class="chart-desc">Each cell is a category's share of the state's total hospitalisations, 2011–2021 pooled. Cases withheld for small numbers (n.p.) stay visible in their own column instead of being counted as zero.</p>
+      <p class="chart-q">Does each state have its own mix of injuries?</p>
+      <h3 class="chart-headline">Every state has its own injury mix: cyclists are <span data-stat="actCycShare"></span> of ACT patients, far more than anywhere else</h3>
+      <p class="chart-desc">Each square shows what share of a state's patients fall into one group: the darker the square, the bigger the share. Switch between road user, what the crash involved, and age. Patients whose details were withheld for privacy get their own column, so they are never counted as zero.</p>
       <div class="controls" data-chart="s4" role="group" aria-label="Category scheme">
         <button type="button" data-opt="mode" data-value="roadUser">Road user</button>
-        <button type="button" data-opt="mode" data-value="counterparty">Counterparty</button>
+        <button type="button" data-opt="mode" data-value="counterparty">What the crash involved</button>
         <button type="button" data-opt="mode" data-value="age">Age</button>
       </div>
     </div>
@@ -294,24 +301,25 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-s4"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>In the ACT, pedal cyclists are <span data-stat="actCycShare"></span> of cases; elsewhere they are <span data-stat="cycShareMin"></span>–<span data-stat="cycShareMax"></span>. In the NT, <span data-stat="ntNonColl"></span> of cases are non-collision transport accidents. Queensland (<span data-stat="qldMoto"></span>), WA (<span data-stat="waMoto"></span>) and Tasmania (<span data-stat="tasMoto"></span>) have high motorcyclist shares. These profiles differ enough that one national picture fits no state exactly.</p>
+        <p>Cyclists are a third of ACT patients. In the Northern Territory, almost half of patients were hurt in crashes with no other vehicle, such as running off the road. Motorcyclists are about a quarter of patients in Queensland, Western Australia and Tasmania. No single national picture fits every state.</p>
       </div>
-      <aside class="caveat"><strong>State categories only.</strong> The state tables merge car driver, passenger and unknown position, and use four counterparty groups instead of the national ten, so these shares are not comparable with Part 2. Unpublished cases are at most <span data-stat="npMaxRU"></span> of a state's total in the road-user table.</aside>
+      <aside class="caveat"><strong>State groups are broader.</strong> The state tables put car drivers and passengers together and use fewer crash types than the national data, so these shares can't be compared with the national charts.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="s5">
     <div class="wrap">
       <p class="kicker">S5 · State · Hospital resources</p>
-      <h3 class="chart-headline">Patients from the ACT and Queensland use about 4 bed days per hospitalisation; most other states are closer to 6</h3>
-      <p class="chart-desc">Bed days per hospitalisation by state of usual residence, July 2015 – December 2021, the period after the bed-day rule change. The dashed line is the national figure for July 2015 – June 2020 (deaths removed; national death fields end in June 2020); hollow rings show each state over that same window. Hover a row for counts; the state chosen above is highlighted.</p>
+      <p class="chart-q">Which states' patients spend the longest in hospital?</p>
+      <h3 class="chart-headline">Patients from the ACT and Queensland spend about 4 days in hospital per stay; most other states are closer to 6</h3>
+      <p class="chart-desc">Each dot is the average number of days in a hospital bed per stay, for patients from that state, mid-2015 to 2021. The dashed line is the national average; the hollow rings show each state over the same years as that line.</p>
       <div class="chart" id="chart-s5" data-chart="s5"></div><p class="chart-source">Source: BITRE State &amp; Territory hospitalised injuries workbook (Tables 1–5, six-monthly), September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-s5"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Over the same July 2015 – June 2020 window, ACT (<span data-stat="actBd20"></span>) and Queensland (<span data-stat="qldBd20"></span>) patients sit well below NSW (<span data-stat="nswBd20"></span>) and the national figure (<span data-stat="natBd"></span>). The same number of hospitalisations of a state's residents means a different load on beds depending on the state.</p>
+        <p>ACT and Queensland patients spend noticeably less time in hospital than patients from NSW, or than the national average. So the same number of crashes puts a different load on hospital beds from one state to the next.</p>
       </div>
-      <aside class="caveat"><strong>Comparable period only.</strong> Bed-day rules changed on 1 July 2015 (the 2015–16 financial year), so earlier years are left out. State bed days already exclude deaths in hospital. National died bed days are unavailable after June 2020, so the national line uses July 2015 – June 2020; the hollow rings show each state over that same window. This is bed days per hospitalisation, not length of stay.</aside>
+      <aside class="caveat"><strong>Comparable years only.</strong> The rules for counting bed days changed in July 2015, so earlier years are left out, and deaths in hospital are excluded. This is bed days divided by hospital stays: close to, but not exactly, how long each patient stays.</aside>
     </div>
   </article>
 
@@ -332,8 +340,9 @@
   <article class="chart-block wide" id="f1">
     <div class="wrap">
       <p class="kicker">F1 · First Nations · Trend</p>
+      <p class="chart-q">Are First Nations hospitalisations rising at the same pace as everyone else's?</p>
       <h3 class="chart-headline">First Nations hospitalisations nearly doubled (<span data-stat="fnChg"></span>), while non-Indigenous hospitalisations rose <span data-stat="niChg"></span></h3>
-      <p class="chart-desc">Annual road-crash hospitalisations for each group, indexed so that 2011 = 100. Switch to see First Nations people's share of the two groups combined. Dashed rules mark the reporting changes, which affect both groups. Hover for counts.</p>
+      <p class="chart-desc">Both lines start at 100 in 2011, so you can compare how fast each group grew. Switch to see First Nations people's share of all patients. Dashed lines mark the state counting changes, which affect both groups.</p>
       <div class="controls" data-chart="f1" role="group" aria-label="Measure">
         <button type="button" data-opt="mode" data-value="index">Indexed (2011 = 100)</button>
         <button type="button" data-opt="mode" data-value="share">First Nations share</button>
@@ -344,50 +353,50 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-f1"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>First Nations hospitalisations went from <span data-stat="fn2011"></span> in 2011 to <span data-stat="fn2021"></span> in 2021, peaking at <span data-stat="fnPeak"></span> in <span data-stat="fnPeakYear"></span>; non-Indigenous hospitalisations went from <span data-stat="ni2011"></span> to <span data-stat="ni2021"></span>. First Nations people's share of the two groups combined rose from <span data-stat="fnShare2011"></span> to <span data-stat="fnShare2021"></span>.</p>
-        <p>The rise began between 2011 and 2012, before Victoria's July 2012 reporting change (which lowered counts), so it is not explained by that change. The data does not show its cause.</p>
+        <p>First Nations road-crash hospitalisations nearly doubled in ten years, about six times faster than for non-Indigenous people. The rise began in 2011–12, before the counting changes, so those changes don't explain it. The data shows the rise, but not its cause.</p>
       </div>
-      <aside class="caveat"><strong>Counts, not rates.</strong> Without population or travel data, this cannot say whether First Nations people's risk of injury changed; population growth and how First Nations status is recorded can also move these counts. The 2020 peak coincides with COVID-19 restrictions, which are outside context, not a finding of this data.</aside>
+      <aside class="caveat"><strong>Counts, not rates.</strong> Without population or travel data, this can't say whether First Nations people's risk changed. Population growth, and changes in how people are recorded as First Nations in hospital, can also move these numbers. The 2020 peak lines up with COVID-19 lockdowns.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="f2">
     <div class="wrap">
       <p class="kicker">F2 · First Nations · Age</p>
-      <h3 class="chart-headline">Almost half of First Nations hospitalisations are people under 26 (<span data-stat="fnU26"></span>, against <span data-stat="niU26"></span> for non-Indigenous people)</h3>
-      <p class="chart-desc">Share of each group's hospitalisations by age group at admission, in 2011 and 2021. Hover a segment to compare it with the other year and the other group.</p>
+      <p class="chart-q">Are First Nations patients younger?</p>
+      <h3 class="chart-headline">Almost half of First Nations patients are under 26 (<span data-stat="fnU26"></span>), against <span data-stat="niU26"></span> of non-Indigenous patients</h3>
+      <p class="chart-desc">Each bar splits one group's patients by age, in 2011 and in 2021. Hover a section to compare it with the other year and the other group.</p>
       <div class="chart" id="chart-f2" data-chart="f2"></div><p class="chart-source">Source: BITRE First Nations hospitalised injuries workbook, September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-f2"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>In 2021 the largest First Nations age group was 17–25 (<span data-stat="fn1725"></span> hospitalisations). People aged 65 and over were only <span data-stat="fn65"></span> of First Nations hospitalisations, against <span data-stat="ni65"></span> for non-Indigenous people. Young children (0–7) fell from <span data-stat="fnAge07_2011"></span> to <span data-stat="fnAge07_2021"></span> of First Nations cases.</p>
-        <p>Prevention aimed at young drivers, riders and passengers reaches a larger share of First Nations patients than of non-Indigenous patients.</p>
+        <p>First Nations patients are much younger. The biggest group is young adults aged 17 to 25, and very few are 65 or older. Road-safety programs aimed at young drivers, riders and passengers would reach a larger share of First Nations patients.</p>
       </div>
-      <aside class="caveat"><strong>A mix, not a risk.</strong> The age profile partly reflects differences in the age structure of the two populations, which this data does not measure. Ages are grouped as in the workbook (65+ is one group here).</aside>
+      <aside class="caveat"><strong>A mix, not a risk.</strong> The First Nations population is itself younger, and this data can't separate that from risk. Ages are grouped as in the source data, with 65 and over as one group.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="f3">
     <div class="wrap">
       <p class="kicker">F3 · First Nations · Usual residence</p>
-      <h3 class="chart-headline"><span data-stat="fnRemote"></span> of First Nations patients with a known residence live in remote areas, against <span data-stat="niRemote"></span> of non-Indigenous patients</h3>
-      <p class="chart-desc">Share of each group's hospitalisations by remoteness of the patient's <strong>usual residence</strong> (not where the crash happened), 2011 and 2021, for cases with a known residence.</p>
+      <p class="chart-q">Do First Nations patients live further from the cities?</p>
+      <h3 class="chart-headline"><span data-stat="fnRemote"></span> of First Nations patients live in remote areas, against <span data-stat="niRemote"></span> of non-Indigenous patients</h3>
+      <p class="chart-desc">Each bar splits one group's patients by where they live: major cities, regional or remote areas. This is where patients live, not where the crash happened.</p>
       <div class="chart" id="chart-f3" data-chart="f3"></div><p class="chart-source">Source: BITRE First Nations hospitalised injuries workbook, September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-f3"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>Only <span data-stat="fnCity"></span> of First Nations patients live in major cities, against <span data-stat="niCity"></span> of non-Indigenous patients. The remote share fell between 2011 and 2021 as major-city and regional cases grew faster, but remote residents remain a far larger part of First Nations road trauma.</p>
-        <p>Where patients live matters for planning trauma services and rehabilitation as well as for prevention.</p>
+        <p>Only about a third of First Nations patients live in major cities, against about two-thirds of non-Indigenous patients. That matters for where trauma care, rehabilitation and prevention are needed.</p>
       </div>
-      <aside class="caveat"><strong>Residence, not crash site.</strong> Cases with unknown residence are excluded from these shares (<span data-stat="fnUnknownRes"></span> First Nations cases in 2021). The national dataset uses four remoteness groups; this workbook uses three, so the two are not directly comparable.</aside>
+      <aside class="caveat"><strong>Where people live, not where they crashed.</strong> Patients with no known address are left out (<span data-stat="fnUnknownRes"></span> First Nations patients in 2021). The national data uses four area groups and this data three, so the two can't be compared directly.</aside>
     </div>
   </article>
 
   <article class="chart-block" id="f4">
     <div class="wrap">
       <p class="kicker">F4 · First Nations · Road user and crash type</p>
-      <h3 class="chart-headline">Motorcyclists rose from <span data-stat="fnMotoShare2011"></span> to <span data-stat="fnMotoShare2021"></span> of First Nations hospitalisations; the non-Indigenous share stayed at <span data-stat="niMotoShare2021"></span></h3>
-      <p class="chart-desc">Each bar splits one population's hospitalisations by road user, or by what the crash involved, in 2011 and in 2021. The outlined slice starts at 0% so its 2011 and 2021 widths compare directly; the shaded bands show how each slice grew or shrank. Hover a slice to compare.</p>
+      <p class="chart-q">Which road users and crash types are behind the First Nations rise?</p>
+      <h3 class="chart-headline">Motorcyclists rose from <span data-stat="fnMotoShare2011"></span> to <span data-stat="fnMotoShare2021"></span> of First Nations patients; the non-Indigenous share stayed level</h3>
+      <p class="chart-desc">Each bar splits one group's patients by road user, or by what the crash involved, in 2011 and in 2021. The highlighted group (motorcyclists, or crashes with no other vehicle) sits at the left of every bar, so its 2011 and 2021 widths line up; the shaded bands show which groups grew or shrank. Hover a section to compare.</p>
       <div class="controls" data-chart="f4" role="group" aria-label="Category">
         <button type="button" data-opt="mode" data-value="roadUser">Road user</button>
         <button type="button" data-opt="mode" data-value="counterparty">What the crash involved</button>
@@ -396,10 +405,10 @@
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-f4"></div></details>
       <div class="why">
         <h4>Why it matters</h4>
-        <p>First Nations motorcyclist hospitalisations rose <span data-stat="fnMoto1121"></span> over the decade, with a jump from <span data-stat="fnMoto2019"></span> in 2019 to <span data-stat="fnMoto2020"></span> in 2020 while non-Indigenous motorcyclist hospitalisations fell (<span data-stat="niMoto2019"></span> to <span data-stat="niMoto2020"></span>). First Nations patients are also more often pedestrians (<span data-stat="fnPed"></span> vs <span data-stat="niPed"></span> in 2021) and less often cyclists (<span data-stat="fnCyc"></span> vs <span data-stat="niCyc"></span>).</p>
-        <p>In the crash-type view, non-collision transport accidents (for example running off the road or overturning) are <span data-stat="fnNonColl"></span> of First Nations hospitalisations, against <span data-stat="niNonColl"></span> for non-Indigenous people.</p>
+        <p>First Nations motorcyclist hospitalisations nearly tripled over the decade, with a sharp jump in 2020 while non-Indigenous motorcyclist numbers fell. First Nations patients are also more often pedestrians and far less often cyclists.</p>
+        <p>A third of First Nations patients were hurt in crashes with no other vehicle involved, such as running off the road or rolling over.</p>
       </div>
-      <aside class="caveat"><strong>Separate breakdowns.</strong> Road user and crash type are published as separate tables, so they cannot show how many non-collision cases were motorcyclists. "Car occupant" merges driver, passenger and unknown position. "Other" road users includes cells not published for small numbers.</aside>
+      <aside class="caveat"><strong>Separate tables.</strong> Road user and crash type come from separate tables, so they can't show, for example, how many single-vehicle crashes involved motorcyclists. "Car occupant" includes drivers, passengers and people whose seat is unknown.</aside>
     </div>
   </article>
 
@@ -442,7 +451,7 @@
       <p class="part-num">Methods</p>
       <h2>Data and methods</h2>
     </header>
-    <p>BITRE, <em>Hospitalised injuries from road crashes</em> (AIHW National Hospital Morbidity Database, September 2023 release): the national monthly file (Cause of injury = Traffic), the State &amp; Territory workbook (Tables 1–5, six-monthly) and the First Nations workbook (six-monthly). All three were cleaned in KNIME; unpublished (n.p.) values are kept as missing, never zero. The figures on this page are generated from the processed CSVs by <code>Website/scripts/build_data.py</code>.</p>
+    <p>BITRE, <em>Hospitalised injuries from road crashes</em> (AIHW National Hospital Morbidity Database, September 2023 release): the national monthly file (Cause of injury = Traffic), the State &amp; Territory workbook (Tables 1–5, six-monthly) and the First Nations workbook (six-monthly). All three were cleaned in KNIME; unpublished (n.p.) values are kept as missing, never zero. The page loads the processed CSVs with D3 (<code>d3.csv</code>) and computes every figure and chart from them in the browser (<code>js/data.js</code>).</p>
     <h3>Measures</h3>
     <div class="table-wrap">
       <table class="data-table">
@@ -485,22 +494,21 @@
   </div>
 </footer>
 
-<script src="assets/js/d3.v7.min.js"></script>
-<script src="assets/data/story-data.js"></script>
-<script src="assets/js/utils.js"></script>
-<script src="assets/js/charts/n1-trend.js"></script>
-<script src="assets/js/charts/n2-roadusers.js"></script>
-<script src="assets/js/charts/n3-severity.js"></script>
-<script src="assets/js/charts/n4-agesex.js"></script>
-<script src="assets/js/charts/n5-remoteness.js"></script>
-<script src="assets/js/charts/s1-growth.js"></script>
-<script src="assets/js/charts/s2-smallmultiples.js"></script>
-<script src="assets/js/charts/s3-cyclists.js"></script>
-<script src="assets/js/charts/s4-heatmap.js"></script>
-<script src="assets/js/charts/s5-beddays.js"></script>
-<script src="assets/js/charts/f1-trend.js"></script>
-<script src="assets/js/charts/f-mix.js"></script>
-<script src="assets/js/charts/f4-stack.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="js/d3.v7.min.js"></script>
+<script src="js/constants.js"></script>
+<script src="js/chart-helpers.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/data.js"></script>
+<script src="js/charts/national.js"></script>
+<script src="js/charts/road-users.js"></script>
+<script src="js/charts/age-sex.js"></script>
+<script src="js/charts/remoteness.js"></script>
+<script src="js/charts/state-trends.js"></script>
+<script src="js/charts/state-burden.js"></script>
+<script src="js/charts/road-user-heatmap.js"></script>
+<script src="js/charts/first-nations-trends.js"></script>
+<script src="js/charts/first-nations-age.js"></script>
+<script src="js/charts/motorcyclists.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
