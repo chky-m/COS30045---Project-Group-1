@@ -1,7 +1,9 @@
+/* charts/first-nations-trends.js - First Nations trend (F1). */
+
 /* F1 - First Nations vs non-Indigenous hospitalisations over time
  * Question: How did road-crash hospitalisation counts change for First Nations and
  *           non-Indigenous people between 2011 and 2021?
- * Data:     STORY_DATA.firstNations.annual ({year, firstNations, nonIndigenous, fnIndex, niIndex, fnShare})
+ * Data:     D.firstNations.annual ({year, firstNations, nonIndigenous, fnIndex, niIndex, fnShare})
  *           annual totals = sum of the t5 counterparty table (matches workbook Table 1).
  * Modes:    "index" (2011 = 100, both populations) | "share" (First Nations share of the two populations combined)
  */
@@ -18,12 +20,12 @@
 
     U.legend(el, mode === "index"
       ? [{ label: "First Nations people", color: FN_C, shape: "line" }, { label: "Non-Indigenous people", color: NI_C, shape: "line" }]
-      : [{ label: "First Nations share of hospitalisations (First Nations + non-Indigenous)", color: FN_C, shape: "line" }]);
+      : [{ label: "First Nations share of patients (%)", color: FN_C, shape: "line" }]);
 
     const m = { top: 30, right: narrow ? 64 : 120, bottom: 50, left: 44 };
     const H = narrow ? 300 : 360, iw = W - m.left - m.right, ih = H - m.top - m.bottom;
     const label = mode === "index"
-      ? `Line chart of road-crash hospitalisations indexed to 2011 = 100. First Nations people rose from ${fmt.int(first.firstNations)} to ${fmt.int(last.firstNations)} (index ${fmt.dec(last.fnIndex, 0)}), non-Indigenous people from ${fmt.int(first.nonIndigenous)} to ${fmt.int(last.nonIndigenous)} (index ${fmt.dec(last.niIndex, 0)}).`
+      ? `Line chart of road-crash hospitalisations shown as change since 2011 (2011 = 100). First Nations people rose from ${fmt.int(first.firstNations)} to ${fmt.int(last.firstNations)} (index ${fmt.dec(last.fnIndex, 0)}), non-Indigenous people from ${fmt.int(first.nonIndigenous)} to ${fmt.int(last.nonIndigenous)} (index ${fmt.dec(last.niIndex, 0)}).`
       : `Line chart of the First Nations share of hospitalisations, rising from ${fmt.pct(first.fnShare, 1)} in 2011 to ${fmt.pct(last.fnShare, 1)} in 2021.`;
     const svg = U.svg(el, W, H, label);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
@@ -42,7 +44,7 @@
       .call(d3.axisBottom(x).ticks(d3.timeYear.every(narrow ? 2 : 1)).tickFormat(d3.timeFormat("%Y"))));
     U.styleAxis(g.append("g").call(d3.axisLeft(y).ticks(5).tickFormat((v) => (mode === "share" ? v + "%" : v))));
     g.append("text").attr("class", "axis-title").attr("x", -m.left).attr("y", -14)
-      .text(mode === "index" ? "Index (2011 = 100)" : "% of First Nations + non-Indigenous hospitalisations");
+      .text(mode === "index" ? "Change since 2011 (2011 = 100)" : "First Nations share of patients (%)");
     U.axisTitle(g, iw / 2, ih + 40, "Year");
     if (mode === "index") {
       g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", "#9AA1AC").attr("stroke-dasharray", "2 3");
@@ -87,7 +89,7 @@
           U.tip.row("First Nations people", fmt.int(d.firstNations), FN_C) +
           U.tip.row("Non-Indigenous people", fmt.int(d.nonIndigenous), NI_C) +
           (mode === "index"
-            ? U.tip.row("Index FN / non-Ind.", `${fmt.dec(d.fnIndex, 0)} / ${fmt.dec(d.niIndex, 0)}`)
+            ? U.tip.row("Change since 2011, First Nations / non-Indigenous", `${fmt.dec(d.fnIndex, 0)} / ${fmt.dec(d.niIndex, 0)}`)
             : U.tip.row("First Nations share", fmt.pct(d.fnShare, 2))) +
           (yr >= 2017 ? `<div class="tt-note">NSW counting change from Jun 2017 affects both populations.</div>` : ""));
       })
@@ -96,14 +98,14 @@
 
   function table(D) {
     return {
-      caption: "Road-crash hospitalisations by First Nations status, 2011–2021 (counts, index 2011 = 100, First Nations share)",
+      caption: "Road-crash hospitalisations by First Nations status, 2011–2021 (counts, change since 2011, First Nations share)",
       columns: [
         { key: "year", label: "Year" },
         { key: "firstNations", label: "First Nations", num: true, fmt: fmt.int },
         { key: "nonIndigenous", label: "Non-Indigenous", num: true, fmt: fmt.int },
-        { key: "fnIndex", label: "FN index", num: true, fmt: (v) => fmt.dec(v, 1) },
-        { key: "niIndex", label: "Non-Ind. index", num: true, fmt: (v) => fmt.dec(v, 1) },
-        { key: "fnShare", label: "FN share", num: true, fmt: (v) => fmt.pct(v, 2) },
+        { key: "fnIndex", label: "First Nations, change since 2011", num: true, fmt: (v) => fmt.dec(v, 1) },
+        { key: "niIndex", label: "Non-Indigenous, change since 2011", num: true, fmt: (v) => fmt.dec(v, 1) },
+        { key: "fnShare", label: "First Nations share", num: true, fmt: (v) => fmt.pct(v, 2) },
       ],
       rows: D.firstNations.annual,
     };

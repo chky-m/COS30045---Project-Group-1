@@ -1,0 +1,117 @@
+/* charts.css - chart containers, controls, SVG text and marks, legends, data tables and the tooltip.
+ * Loaded after style.css (page layout and typography); rules keep their original order. */
+
+/* ------------------------------------------------------------ controls + chart container */
+.controls button[aria-pressed="true"]:focus-visible, .chip[aria-pressed="true"]:focus-visible { outline-color: #E69F00; }
+.controls { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 14px; border: 1px solid #C9CDD3; border-radius: 999px; width: fit-content; max-width: 100%; padding: 3px; background: var(--surface); }
+.controls button, .chip {
+  font: 500 14px/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; min-height: 34px;
+}
+.controls button:hover, .chip:hover { color: var(--ink); background: #EFEDE6; }
+.controls button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.chart { position: relative; width: 100%; min-height: 120px; margin: 8px 0 8px; }
+.chart.fade svg { animation: fadein 300ms ease-out; }
+@keyframes fadein { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chart.fade svg { animation: none; } }
+.chart-note { font-size: 13px; font-style: italic; color: var(--ink-3); margin: 0 0 10px; }
+.chart-error { padding: 24px; background: var(--caveat-bg); border-radius: 8px; color: var(--ink); }
+.chart-loading { padding: 48px 24px; text-align: center; color: var(--ink-2); }
+
+/* data tables */
+.table-toggle { margin: 6px 0 0; font-size: 14px; }
+.table-toggle summary { cursor: pointer; color: var(--navy); font-weight: 600; padding: 6px 0; width: fit-content; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 0; }
+.data-table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 360px; background: var(--surface); }
+.data-table caption { text-align: left; font-weight: 600; padding: 0 0 6px; color: var(--ink-2); }
+.data-table th, .data-table td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.data-table th { font-weight: 600; background: #F4F3EF; white-space: nowrap; }
+.data-table .num { text-align: right; white-space: nowrap; }
+
+/* legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+.legend-item { display: inline-flex; align-items: center; gap: 7px; }
+.legend-btn { font: 500 13px/1 var(--sans); color: var(--ink-2); background: var(--surface); border: 1px solid #D5D9DE; border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 32px; }
+.legend-btn:hover { border-color: #9AA1AC; color: var(--ink); }
+.legend-btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--ink); }
+.key { display: inline-block; flex: none; }
+.key-swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+.key-line { width: 18px; height: 3px; border-radius: 2px; background: var(--c); }
+.key-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.key-ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--c); background: #fff; }
+.key-dash { width: 18px; height: 0; border-top: 2px dashed var(--c); }
+.key-hatch { width: 14px; height: 12px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--c) 0 1.5px, transparent 1.5px 5px); border: 1px solid #C9CDD3; }
+
+/* ------------------------------------------------------------ svg text + marks */
+/* default ink is inherited (not forced on <text>) so fill attributes chosen for contrast still apply */
+.chart svg { fill: var(--ink); }
+.chart svg text { font-family: var(--sans); }
+.chart svg .annot, .chart svg .value-label, .chart svg .end-label, .chart svg .row-label { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.axis text { font-size: 12px; fill: var(--ink-2); }
+.axis line { stroke: #C9CDD3; }
+.grid line { stroke: var(--rule); stroke-width: 1; }
+.axis-title { font-size: 12px; font-weight: 600; fill: var(--ink-2) !important; }
+.panel-title { font-size: 13px; font-weight: 700; }
+.panel-title.sev, .value-label.sev, .stat-num.sev { fill: var(--crimson) !important; }
+.annot { font-size: 12px; font-style: italic; fill: #5E6573 !important; }
+.value-label { font-size: 13px; font-weight: 600; }
+.value-label.small { font-size: 12px; }
+.row-label { font-size: 13px; font-weight: 600; }
+.row-label.muted { fill: #5E6573 !important; font-weight: 500; }
+.end-label { font-size: 12px; fill: var(--ink-2) !important; }
+.end-label.active { font-weight: 700; fill: var(--ink) !important; }
+.seg-label { font-size: 11.5px; font-weight: 600; }
+.stat-num { font: 700 17px var(--serif); }
+.stat-sub { font-size: 12px; fill: var(--ink-2) !important; }
+.tile-label { font-size: 14px; font-weight: 700; }
+.tile-value { font-size: 13px; font-weight: 600; }
+.col-head { font-size: 12px; font-weight: 600; fill: var(--ink-2) !important; }
+.col-head.sorted { fill: var(--navy) !important; text-decoration: underline; }
+.cell-label { font-size: 12.5px; font-weight: 600; }
+.crosshair { stroke: #9AA1AC; stroke-width: 1; }
+/* dim marks, keep text readable when another state is highlighted */
+.dim rect, .dim circle, .dim path, .dim line { opacity: 0.3; transition: opacity 150ms; }
+.dim text { opacity: 0.75; }
+.dim .text-bg { opacity: 1; }
+.dumbbell-row, .age-row, .bar-row, .tile, .panel, .heat-row { transition: opacity 150ms; }
+
+/* ------------------------------------------------------------ state picker + sort chips */
+.state-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 1px solid #C9CDD3; padding: 6px 11px; min-height: 32px; font-size: 13px; background: var(--surface); }
+.chip-clear { border-style: dashed; }
+.sort-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.sort-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 0 0 10px; }
+.sort-bar .chip { padding: 5px 9px; min-height: 28px; font-size: 12.5px; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ------------------------------------------------------------ tooltip */
+.rc-tooltip { position: fixed; z-index: 200; pointer-events: none; max-width: 290px; background: #fff; color: var(--ink); border: 1px solid #D5D9DE; border-radius: 8px; box-shadow: 0 6px 24px rgba(20, 30, 50, 0.16); padding: 10px 12px; font-size: 13px; line-height: 1.45; }
+.tt-title { font-weight: 700; margin: 0 0 6px; display: flex; align-items: center; gap: 6px; }
+.tt-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tt-row span:not(.tt-sw) { color: var(--ink-2); margin-right: auto; }
+.tt-row b { font-weight: 700; }
+.tt-sw { width: 10px; height: 10px; border-radius: 2px; flex: none; display: inline-block; }
+.tt-note { margin-top: 6px; font-size: 12px; color: var(--ink-2); font-style: italic; }
+
+@media (max-width: 600px) {
+  .state-picker { flex-wrap: nowrap; }
+  .state-picker .sort-label { display: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip { flex: none; }
+}
+/* wide heatmap scrolls inside its own container instead of shrinking */
+.scroll-x svg { max-width: none; }
+
+/* every chart names its source directly under it */
+.chart-source { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); margin: 2px 0 6px; max-width: var(--measure); }
+/* charts take keyboard focus (U.keynav): show it clearly */
+.chart svg[tabindex]:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; border-radius: 4px; box-shadow: none; }
+
+/* touch: every chart control is at least 44px tall */
+@media (pointer: coarse) {
+  .controls button, .chip, .sort-bar .chip, .legend-btn, .table-toggle summary { min-height: 44px; }
+  .table-toggle summary { display: inline-flex; align-items: center; }
+  .legend-btn, .chip { display: inline-flex; align-items: center; }
+}
