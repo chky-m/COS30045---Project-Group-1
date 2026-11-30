@@ -106,7 +106,7 @@
       .on("pointermove pointerdown", (ev, d) => U.tip.show(ev, `<div class="tt-title">${U.STATE_NAMES[d.state]}</div>` +
         U.tip.row(win.slice(0, 4), fmt.int(d.from)) + U.tip.row(win.slice(5), fmt.int(d.to)) + U.tip.row("Change", fmt.signed(d.pctChange)) +
         (d.breakFlag ? `<div class="tt-note">⚠ Crosses a reporting change: not a like-for-like comparison.</div>` : "") +
-        `<div class="tt-note">Click to highlight across S1–S5.</div>`))
+        `<div class="tt-note">Click, tap or press Enter to highlight across S1–S5.</div>`))
       .on("pointerleave", (ev) => U.tip.hide(ev)));
   }
 
