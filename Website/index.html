@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231F3A5F'/%3E%3Crect x='3' y='8' width='2' height='5' fill='%23fff'/%3E%3Crect x='7' y='5' width='2' height='8' fill='%23fff'/%3E%3Crect x='11' y='3' width='2' height='10' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/charts.css">
 </head>
@@ -147,7 +148,7 @@
       <p class="kicker">N3 · National · Severity</p>
       <p class="chart-q">Are the people hurt most often also the ones most likely to die?</p>
       <h3 class="chart-headline">Pedestrians are 1 in 14 patients but 1 in 4 deaths in hospital</h3>
-      <p class="chart-desc">For each group, the open ring is its share of hospital patients and the filled dot its share of deaths in hospital. The longer the arrow between them, the bigger the gap. Groups that make up more of the deaths come first.</p>
+      <p class="chart-desc">For each group, the open ring is its share of hospital patients and the filled dot its share of deaths in hospital. The longer the arrow between them, the bigger the gap. Groups that make up more of the deaths come first. Here patients include those who died in hospital, so the totals are slightly higher than in N1 and N2.</p>
       <div class="callout-stat sev"><span class="big cases"><span data-stat="pedCases"></span></span> of cases <span class="dot" aria-hidden="true">·</span> <span class="big deaths"><span data-stat="pedDeaths"></span></span> of deaths in hospital <span class="who">Pedestrians, 2011–2019</span></div>
       <div class="controls" data-chart="n3" role="group" aria-label="Grouping">
         <button type="button" data-opt="mode" data-value="roadUser">Road user</button>
@@ -228,7 +229,7 @@
       <p class="kicker">S1 · State · Growth</p>
       <p class="chart-q">Which states are growing fastest?</p>
       <h3 class="chart-headline">Queensland grew fastest since 2018 (<span data-stat="qld1821"></span>), and kept growing in every period we can compare</h3>
-      <p class="chart-desc">Each tile is a state, placed roughly where it sits on the map and coloured by how much its hospitalisations changed: red for rises, blue for falls. The bars rank the same changes. 2018–2021 is shown first because no state changed its counting rules in that period. Click a state to follow it through this section.</p>
+      <p class="chart-desc">Each tile is a state, placed roughly where it sits on the map and coloured by how much its hospitalisations changed: red for rises, blue for falls. The bars rank the same changes. 2018–2021 is shown first because no state changed its counting rules in that period. Click or tap a state to follow it through this section.</p>
       <div class="controls" data-chart="s1" role="group" aria-label="Comparison window">
         <button type="button" data-opt="window" data-value="2018-2021">2018–2021</button>
         <button type="button" data-opt="window" data-value="2012-2016">2012–2016</button>
@@ -251,7 +252,7 @@
       <p class="kicker">S2 · State · Half-yearly</p>
       <p class="chart-q">Which rises and falls are real, and which come from counting changes?</p>
       <h3 class="chart-headline">Victoria fell <span data-stat="vicDrop12"></span> in one half-year when it changed its counting rules in 2012</h3>
-      <p class="chart-desc">One small chart per state, every six months from 2011 to 2021. Striped areas are affected by a counting change. Hover any chart to line up the same six months across all states.</p>
+      <p class="chart-desc">One small chart per state, every six months from 2011 to 2021. Striped areas are affected by a counting change. Hover or tap any chart to line up the same six months across all states.</p>
       <div class="controls" data-chart="s2" role="group" aria-label="Y-scale">
         <button type="button" data-opt="scale" data-value="own">Own scale</button>
         <button type="button" data-opt="scale" data-value="shared">Shared scale</button>
@@ -364,7 +365,7 @@
       <p class="kicker">F2 · First Nations · Age</p>
       <p class="chart-q">Are First Nations patients younger?</p>
       <h3 class="chart-headline">Almost half of First Nations patients are under 26 (<span data-stat="fnU26"></span>), against <span data-stat="niU26"></span> of non-Indigenous patients</h3>
-      <p class="chart-desc">Each bar splits one group's patients by age, in 2011 and in 2021. Hover a section to compare it with the other year and the other group.</p>
+      <p class="chart-desc">Each bar splits one group's patients by age, in 2011 and in 2021. Hover or tap a section to compare it with the other year and the other group.</p>
       <div class="chart" id="chart-f2" data-chart="f2"></div><p class="chart-source">Source: BITRE First Nations hospitalised injuries workbook, September 2023 release.</p>
       <details class="table-toggle"><summary>View data table</summary><div class="table-wrap" id="table-f2"></div></details>
       <div class="why">
@@ -396,7 +397,7 @@
       <p class="kicker">F4 · First Nations · Road user and crash type</p>
       <p class="chart-q">Which road users and crash types are behind the First Nations rise?</p>
       <h3 class="chart-headline">Motorcyclists rose from <span data-stat="fnMotoShare2011"></span> to <span data-stat="fnMotoShare2021"></span> of First Nations patients; the non-Indigenous share stayed level</h3>
-      <p class="chart-desc">Each bar splits one group's patients by road user, or by what the crash involved, in 2011 and in 2021. The highlighted group (motorcyclists, or crashes with no other vehicle) sits at the left of every bar, so its 2011 and 2021 widths line up; the shaded bands show which groups grew or shrank. Hover a section to compare.</p>
+      <p class="chart-desc">Each bar splits one group's patients by road user, or by what the crash involved, in 2011 and in 2021. The highlighted group (motorcyclists, or crashes with no other vehicle) sits at the left of every bar, so its 2011 and 2021 widths line up; the shaded bands show which groups grew or shrank. Hover or tap a section to compare.</p>
       <div class="controls" data-chart="f4" role="group" aria-label="Category">
         <button type="button" data-opt="mode" data-value="roadUser">Road user</button>
         <button type="button" data-opt="mode" data-value="counterparty">What the crash involved</button>
@@ -427,7 +428,7 @@
       <li><span class="tk-num" data-stat="g1121"></span><p><strong>Hospitalisations rose, then flattened.</strong> Up from 2011 to 2021, almost all of it before 2017; 2018–2021 was flat (<span data-stat="g1821"></span>).</p></li>
       <li class="cyc"><span class="tk-num" data-stat="cyc1121"></span><p><strong>Cyclists are the fastest-growing group</strong>, and rose in every state and territory.</p></li>
       <li class="sev"><span class="tk-num">7% → 26%</span><p><strong>Pedestrians</strong> are 7% of cases but 26% of deaths in hospital; people aged 75+ are 6% of cases but 29% (2011–2019).</p></li>
-      <li><span class="tk-num"><span data-stat="qld1821"></span> to <span data-stat="nsw1821"></span></span><p><strong>State trends differ widely.</strong> Since 2018, a window with no counting-rule changes, growth runs from Queensland to NSW. NSW's and Victoria's decade figures partly reflect reporting changes.</p></li>
+      <li><span class="tk-num"><span data-stat="hi1821"></span> to <span data-stat="lo1821"></span></span><p><strong>State trends differ widely.</strong> Since 2018, a window with no counting-rule changes, the change runs from <span data-stat="hiName1821"></span> to <span data-stat="loName1821"></span>. NSW's and Victoria's decade figures partly reflect reporting changes.</p></li>
       <li class="fn"><span class="tk-num" data-stat="fnChg"></span><p><strong>First Nations hospitalisations nearly doubled</strong>, against <span data-stat="niChg"></span> for non-Indigenous people; First Nations patients are younger and far more often live in remote areas.</p></li>
     </ol>
 
@@ -453,7 +454,7 @@
     </header>
     <p>BITRE, <em>Hospitalised injuries from road crashes</em> (AIHW National Hospital Morbidity Database, September 2023 release): the national monthly file (Cause of injury = Traffic), the State &amp; Territory workbook (Tables 1–5, six-monthly) and the First Nations workbook (six-monthly). All three were cleaned in KNIME; unpublished (n.p.) values are kept as missing, never zero. The page loads the processed CSVs with D3 (<code>d3.csv</code>) and computes every figure and chart from them in the browser (<code>js/data.js</code>).</p>
     <h3>Measures</h3>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Measures used on this page">
       <table class="data-table">
         <thead><tr><th scope="col">Measure</th><th scope="col">Definition</th></tr></thead>
         <tbody>

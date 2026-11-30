@@ -46,7 +46,7 @@
     U.styleAxis(g.append("g").attr("transform", `translate(0,${axisY})`).call(d3.axisBottom(x).ticks(narrow ? 4 : 5).tickFormat((v) => v + "%"))).call(U.clampTicks);
     U.axisTitle(g, bw / 2, axisY + 36, narrow ? "Patients by road user, 2011–2021 (%)" : "Share of patients by road user, 2011–2021 (%)");
     const sx = bw + 16;
-    g.append("text").attr("class", "panel-title sev").attr("x", sx).attr("y", -16).text(narrow ? "Deaths/1,000" : "Deaths per 1,000 patients");
+    g.append("text").attr("class", "panel-title sev").attr("x", sx).attr("y", -16).text(narrow ? "Deaths/1,000" : "Deaths per 1,000");
     if (!narrow) g.append("text").attr("class", "panel-title").attr("x", sx + bdX).attr("y", -16).text("Days in hospital");
     g.append("text").attr("class", "annot").attr("x", sx).attr("y", -3).text(narrow ? "2011–19" : "2011–2019");
     if (!narrow) g.append("text").attr("class", "annot").attr("x", sx + bdX).attr("y", -3).text("Jul 2015–Jun 2020");
@@ -60,7 +60,7 @@
       .attr("fill-opacity", (d) => (d.area === "Missing" ? 0.55 : 1));
     seg.filter((d) => x(d.share) > (narrow ? 30 : 36)).append("text").attr("class", "seg-label")
       .attr("x", (d) => x(d.x0 + d.share / 2)).attr("y", barH / 2 + 4).attr("text-anchor", "middle")
-      .attr("fill", (d) => U.inkOn(RC[d.roadUser])).text((d) => Math.round(d.share) + "%");
+      .attr("fill", (d) => U.inkOn(RC[d.roadUser], d.area === "Missing" ? 0.55 : 1)).text((d) => Math.round(d.share) + "%");
     seg.on("pointermove pointerdown", (ev, d) => {
       seg.classed("dim", (o) => o.roadUser !== d.roadUser);
       U.tip.show(ev, `<div class="tt-title"><span class="tt-sw" style="background:${RC[d.roadUser]}"></span>${d.roadUser}</div>` +

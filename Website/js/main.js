@@ -59,6 +59,11 @@
       cycRemote: () => fmt.pct(remRU("Remote", "Pedal cyclist")),
       qld1821: () => fmt.signed(stw("Qld", "2018-2021")),
       nsw1821: () => fmt.signed(stw("NSW", "2018-2021")),
+      // highest and lowest state growth since 2018 (computed, so the takeaway names the true ends of the range)
+      hi1821: () => fmt.signed(d3.max(D.state.windows.filter((d) => d.window === "2018-2021"), (d) => d.pctChange)),
+      lo1821: () => fmt.signed(d3.min(D.state.windows.filter((d) => d.window === "2018-2021"), (d) => d.pctChange)),
+      hiName1821: () => U.STATE_NAMES[d3.greatest(D.state.windows.filter((d) => d.window === "2018-2021"), (d) => d.pctChange).state],
+      loName1821: () => U.STATE_NAMES[d3.least(D.state.windows.filter((d) => d.window === "2018-2021"), (d) => d.pctChange).state],
       vicDrop12: () => {
         const h = (half) => D.state.halfYearly.find((d) => d.state === "Vic" && d.year === 2012 && d.half === half).hospitalisations;
         return fmt.pct(Math.abs(h("Jul-Dec") / h("Jan-Jun") - 1) * 100);
@@ -171,7 +176,7 @@
       d3.select(bar).selectAll("button.chip").data(D.state.states).join("button")
         .attr("type", "button").attr("class", "chip").attr("data-state", (s) => s)
         .attr("aria-pressed", "false")
-        .attr("aria-label", (s) => `Highlight ${U.STATE_NAMES[s]} in charts S1 to S5`)
+        .attr("aria-label", (s) => `${s}: highlight ${U.STATE_NAMES[s]} in charts S1 to S5`)
         .text((s) => s)
         .on("click", (ev, s) => U.state.set(s));
       const clear = document.getElementById("state-clear");
