@@ -2,6 +2,8 @@
 
 COS30045 Data Visualisation · Team Loong (Pham Tien Dat, Tran Trung Tin)
 
+**Live:** <https://chky-m.github.io/COS30045---Project-Group-1/>
+
 ## Run it
 
 The charts load their data from CSV files with `d3.csv`, so the page must be served over HTTP. Browsers block those requests on a page opened straight from disk.

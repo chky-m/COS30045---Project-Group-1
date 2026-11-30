@@ -54,12 +54,22 @@
   U.divergingColor = (maxAbs) =>
     d3.scaleDiverging().domain([-maxAbs, 0, maxAbs]).interpolator((t) => d3.interpolateRgbBasis(["#2166AC", "#F7F7F7", "#B2182B"])(t));
 
-  U.inkOn = (fill) => {
-    const c = d3.rgb(fill);
-    const lum = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-    const L = 0.2126 * lum(c.r) + 0.7152 * lum(c.g) + 0.0722 * lum(c.b);
-    // crossover where dark and white text give equal contrast is L ~ 0.179
-    return L > 0.179 ? U.C.ink : "#FFFFFF";
+  // Text colour for a label drawn on `fill` (seen at `opacity` over the white page).
+  // Picks whichever of dark or white gives more contrast; if the usual dark ink falls
+  // just short of 4.5:1 (WCAG 1.4.3) on a mid-tone fill, it switches to pure black.
+  U.inkOn = (fill, opacity = 1) => {
+    const lumOf = (col) => {
+      const c = d3.rgb(col);
+      const ch = (v) => { v = (v * opacity + 255 * (1 - opacity)) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+    };
+    const L = lumOf(fill);
+    const c = d3.rgb(U.C.ink);
+    const ink = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const Lk = 0.2126 * ink(c.r) + 0.7152 * ink(c.g) + 0.0722 * ink(c.b);
+    const onDark = (L + 0.05) / (Lk + 0.05), onWhite = 1.05 / (L + 0.05);
+    if (onWhite > onDark) return "#FFFFFF";
+    return onDark >= 4.5 ? U.C.ink : "#000000";
   };
 
   U.STATE_NAMES = {
