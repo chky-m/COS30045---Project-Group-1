@@ -5,6 +5,13 @@
  *   U.tip        a single shared tooltip (hover on desktop, tap-to-show on touch)
  *   U.state      linked selected-state store for S1-S5
  *   U.debounce
+ *
+ * GenAI-assisted (Claude): U.keynav (keyboard stepping that reuses each chart's own pointer
+ *   handlers) was drafted with Claude. Reviewed and tested with the keyboard on all 14 charts by
+ *   Tran Trung Tin.
+ * Accessibility: charts get tabindex="0" and an aria-label hint (WCAG 2.1.1, 4.1.2); the tooltip is
+ *   aria-hidden because the aria-label and the data table carry the same values; on touch the
+ *   tooltip stays until the reader taps elsewhere (WCAG 1.4.13).
  */
 (function () {
   "use strict";
@@ -75,7 +82,7 @@
    * If onToggle is given, items render as buttons with aria-pressed (keyboard accessible).
    */
   U.legend = (el, items, { onToggle = null, active = null, label = "Legend" } = {}) => {
-    const wrap = d3.select(el).append("div").attr("class", "legend").attr("role", onToggle ? "group" : null)
+    const wrap = d3.select(el).append("div").attr("class", "legend").attr("role", "group")
       .attr("aria-label", label);
     items.forEach((it) => {
       const node = onToggle
@@ -92,6 +99,9 @@
 
   U.dataTable = (el, columns, rows, caption) => {
     el.innerHTML = "";
+    // the wrapper scrolls sideways on phones, so it must be reachable by keyboard (WCAG 2.1.1)
+    el.setAttribute("tabindex", "0"); el.setAttribute("role", "region");
+    el.setAttribute("aria-label", caption ? `Data table: ${caption}` : "Data table");
     const t = d3.select(el).append("table").attr("class", "data-table");
     if (caption) t.append("caption").text(caption);
     t.append("thead").append("tr").selectAll("th").data(columns).join("th")

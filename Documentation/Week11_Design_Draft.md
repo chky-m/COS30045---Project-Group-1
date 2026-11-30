@@ -2,6 +2,22 @@
 
 *Team Loong · COS30045 · Draft for Design Book sections 3.1–3.3 and the coding plan. Each design is drawn as a flowchart (Mermaid, which renders on GitHub and in VS Code's Markdown preview).*
 
+> **Status (30 Nov 2026):** this is the Week 11 plan, kept as a record. The site is built and live at <https://chky-m.github.io/COS30045---Project-Group-1/>. The section [What changed in the build](#what-changed-in-the-build) lists where the finished site differs from this plan; the coding-plan diagrams at the end have been updated to match the code.
+
+## What changed in the build
+
+| Area | Week 11 plan | Built |
+|---|---|---|
+| Chart blocks | Headline, description, chart, source | The chart's **question** now sits above the headline; all text rewritten in plain words (29 Nov) |
+| F4 | 100% stacked bars, same as F2/F3 | Three versions: grouped stacked bars (22 Nov) → slopegraph (25 Nov) → stacked bars with bands joining 2011 and 2021, focus group on the 0% edge (26 Nov) |
+| N3 | Dumbbell, share of cases vs share of deaths | Rows grouped by direction of the gap; ring = share of patients, dot = share of deaths, arrow between them (26 Nov) |
+| N1 on phones | — | Labels shortened and stacked below 560 px (29 Nov) |
+| Data loading | `scripts/build_data.py` → `assets/data/story-data.js` | The browser reads the processed CSVs with `d3.csv`; `js/data.js` builds every measure (29 Nov) |
+| Shared code | One `utils.js` | Split into `constants.js`, `chart-helpers.js` and `interactions.js` |
+| Keyboard | Planned for Week 12 | `U.keynav` gives all 14 charts arrow-key stepping, Enter to select, Escape to clear |
+| Usability test | 3–5 users in Week 12 | Protocol written; walkthrough run with AI-simulated personas; real-user sessions still recommended |
+
+
 ---
 
 ## 3.1 Website Design
@@ -306,26 +322,24 @@ flowchart LR
     R1 --> K1 --> C1
     R2 --> K2 --> C2
     R3 --> K3 --> C3
-    C1 --> PY["scripts/build_data.py<br/>Python standard library<br/>aggregate · shares · index · windows · checks"]
-    C2 --> PY
-    C3 --> PY
-    PY --> JS[("assets/data/story-data.js<br/>window.STORY_DATA ≈ 134 KB")]
+    C1 --> CP["copied to Website/data/"]
+    C2 --> CP
+    C3 --> CP
+    CP --> JS["js/data.js<br/>d3.csv · d3.rollup · d3.sum<br/>aggregate · shares · index · windows · checks"]
+    JS --> D[("window data object<br/>used by every chart and every data-stat number")]
 ```
 
-**Why the data loads through a `<script>` tag rather than `d3.csv()`:**
-- The page works when opened directly from disk, where `fetch` is blocked.
-- The browser never parses the 86k-row file.
-- Re-running the script updates every chart and every number in the page text.
+**Built differently from the plan:** the plan used a Python script to pre-build `story-data.js`. The site now reads the processed CSVs directly with `d3.csv()`, so there is no build step and every number on the page traces back to the cleaned data. The cost is that the page must be served over HTTP (Live Server or `python3 -m http.server`), and the 9.5 MB national file takes a moment to load, covered by a "Loading data" message.
 
 ### Page loading and chart mounting
 
 ```mermaid
 flowchart TD
     HTML["index.html loads scripts in order"] --> D3["d3.v7.min.js"]
-    D3 --> DATA["story-data.js<br/>window.STORY_DATA"]
-    DATA --> UT["utils.js<br/>shared constants and helpers → window.U"]
-    UT --> MODS["charts/*.js<br/>each registers Charts.id = { render, table, defaults }"]
-    MODS --> MAIN["main.js boot()"]
+    D3 --> UT["constants.js · chart-helpers.js · interactions.js<br/>shared constants and helpers → window.U"]
+    UT --> DATA["data.js<br/>loadStoryData() reads the CSVs"]
+    DATA --> MODS["charts/*.js<br/>each registers Charts.id = { render, table, defaults }"]
+    MODS --> MAIN["main.js waits for the data"]
     MAIN --> S["Fill data-stat text<br/>(numbers in the prose)"]
     MAIN --> MC["Mount each div.chart[data-chart]"]
     MAIN --> TGL["Wire the toggle buttons"]
@@ -337,7 +351,7 @@ flowchart TD
     MC --> TBL["Charts[id].table() → data table"]
 ```
 
-### Shared constants and helpers (`utils.js`)
+### Shared constants and helpers (`constants.js`, `chart-helpers.js`, `interactions.js`)
 
 ```mermaid
 flowchart LR
@@ -345,7 +359,7 @@ flowchart LR
     U --> FMT["fmt<br/>thousands · % · signed % · true minus"]
     U --> NAMES["STATE_NAMES"]
     U --> DRAW["Drawing<br/>svg · axisTitle · styleAxis · breakMarker · hatch · note · textBg"]
-    U --> UI["UI<br/>legend · dataTable · tip (tooltip)"]
+    U --> UI["UI (interactions.js)<br/>keynav · legend · dataTable · tip (tooltip)"]
     U --> ST["state<br/>linked selection store"]
     U --> UTIL["Utilities<br/>relax (labels) · inkOn (text colour) · debounce · isNarrow"]
     COL --> ALL["Used by all 14 chart modules"]
@@ -356,25 +370,21 @@ flowchart LR
     NAMES --> SCH
 ```
 
-### Status and next steps
+### Status
 
 ```mermaid
 flowchart TD
-    subgraph DONE["Done"]
-        d1["Data pipeline"]
+    subgraph DONE["Done (30 Nov 2026)"]
+        d1["Data pipeline: KNIME → CSV → d3.csv"]
         d2["14 charts + interactions"]
-        d3["Accessibility basics<br/>ARIA · keyboard · contrast · axis titles"]
+        d3["Accessibility: ARIA · keyboard on every chart · contrast · colour-blind check · Lighthouse and axe"]
         d4["Figures checked against the CSVs"]
+        d5["Deployed to GitHub Pages"]
+        d6["Design Book complete"]
     end
-    subgraph NEXT["Week 12"]
-        n1["Usability test with 3–5 users<br/>task-based questions"]
-        n2["Test on real phones and tablets"]
-        n3["Keyboard access to tooltips"]
+    subgraph OPEN["Still open"]
+        o1["Usability sessions with real readers<br/>(protocol in Design Book 4.2)"]
+        o2["KNIME: relative paths + re-export .knwf"]
     end
-    subgraph FINAL["Week 13"]
-        x1["Refine from feedback"]
-        x2["Deploy to GitHub Pages"]
-        x3["Finish the Design Book"]
-    end
-    DONE --> NEXT --> FINAL
+    DONE --> OPEN
 ```

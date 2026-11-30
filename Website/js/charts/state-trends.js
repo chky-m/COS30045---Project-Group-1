@@ -1,6 +1,13 @@
 /* charts/state-trends.js - State & Territory trends: growth (S1), half-yearly series (S2), cyclists by state (S3). */
 
 /* S1 - State growth: tile-grid map + ranked bars
+ *
+ * GenAI-assisted (Claude): the tile-grid layout, the window-dependent diverging colour limit and the
+ *   shared tile/bar selection handler were drafted with Claude while trying different chart styles.
+ *   Reviewed, adjusted and checked against Table1_Annual_Hospitalisations.csv by Tran Trung Tin.
+ * Accessibility: % change is shown twice (colour on the tile and a labelled bar length), so the
+ *   reading never depends on colour alone (WCAG 1.4.1). Tiles and bars share one handler, so
+ *   U.keynav gives the same tooltip and Enter-to-select from the keyboard (WCAG 2.1.1).
  * Question: Which jurisdictions grew fastest, once known series breaks are accounted for?
  * Data:     D.state.windows ({state, window, from, to, pctChange, breakFlag})
  * Options:  opts.window = "2018-2021" (default, all comparable) | "2012-2016" | "2011-2021"
@@ -127,6 +134,10 @@
  * Data:     D.state.halfYearly ({state, year, half, period, hospitalisations})
  * Options:  opts.scale = "own" (default; each panel has its own y-scale) | "shared"
  * Shading:  NSW from Jun 2017; Victoria before Jul 2012. Annotated steps computed from the data.
+ *
+ * GenAI-assisted (Claude): the linked crosshair across the eight panels and the own/shared y-scale
+ *   toggle were drafted with Claude. Reviewed and tested by Tran Trung Tin.
+ * Accessibility: counting-change periods are hatched as well as labelled, not shown by colour only.
  */
 (function () {
   const { fmt, C } = U;

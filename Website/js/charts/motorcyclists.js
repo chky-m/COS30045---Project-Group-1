@@ -6,6 +6,13 @@
  *        (the headline's) sits first, on the 0% edge, so its 2011 and 2021 widths share a baseline.
  *        Light bands join each category's 2011 and 2021 segments, so a widening slice is easy to see.
  *        Toggle: road user | what the crash involved.
+ *
+ * GenAI-assisted (Claude): this is the third version of F4 (after grouped stacked bars and a
+ *   slopegraph). Claude helped draft the band paths between the 2011 and 2021 bars and the
+ *   focus-first segment order. Reviewed and checked against first_nations_road_user.csv and
+ *   first_nations_counterparty.csv by Tran Trung Tin.
+ * Accessibility: the focus segment is outlined and labelled in bold, values are printed inside
+ *   segments that fit, and the same numbers are in the data table (WCAG 1.4.1, 1.1.1).
  */
 (function () {
   const { fmt, ROAD_USER_COLORS: RC } = U;

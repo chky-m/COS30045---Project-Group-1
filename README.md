@@ -10,6 +10,10 @@ The main objective is to identify meaningful patterns, trends, and differences i
 
 **Dataset:** [BITRE – Hospitalised Injury Data](https://www.bitre.gov.au/publications/ongoing/hospitalised-injury)
 
+**Live website:** <https://chky-m.github.io/COS30045---Project-Group-1/> (GitHub Pages). To run it locally, see [`Website/README.md`](Website/README.md).
+
+**Team Loong:** Pham Tien Dat (105975420) · Tran Trung Tin (106200136)
+
 ## 2. Project Objectives
 
 - Explore and understand the provided datasets.
@@ -143,14 +147,15 @@ The enhanced dataset contains two derived attributes representing residual diffe
 - Identify potential analytical variables.
 
 **Inspection status:**
-- [ ] Load the dataset into KNIME.
-- [ ] Identify relevant worksheets.
-- [ ] Inspect table structure.
-- [ ] Generate column statistics.
-- [ ] Review attributes using the Data Dictionary.
-- [ ] Investigate missing values.
-- [ ] Check potential duplicate records.
-- [ ] Document inspection findings.
+- [x] Load the dataset into KNIME.
+- [x] Identify relevant worksheets.
+- [x] Inspect table structure.
+- [x] Generate column statistics.
+- [x] Review attributes using the Data Dictionary.
+- [x] Investigate missing values.
+- [x] Check potential duplicate records (a duplicated age block was found and removed).
+- [x] Document inspection findings.
+- [x] Export processed tables t1–t5 to CSV (t1 repeats the t3 age table and is not used by the website).
 
 ### 5.4 Cross-Dataset Comparison
 
@@ -167,25 +172,21 @@ After inspecting all three datasets:
 ## 6. Project Structure
 
 ```text
-DataVisualisation_Project/
-│
-├── Dataset/
-│   ├── Raw/
-│   ├── Processed/
-│   └── Data_Dictionary/
-│
-├── Analysis/
-│   ├── National/
-│   ├── State_Territory/
-│   ├── First_Nations/
-│   └── Cross_Dataset/
-│
-├── Visualisation/
-│
-├── Website/
-│
+COS30045---Project-Group-1/
+├── DataVisualisation_Analysis_and_Preprocessing/
+│   ├── Analysis/
+│   │   ├── Data_Inspection/                  inspection notes for each workbook
+│   │   ├── Week1_Dataset_Exploration/        KNIME workflow (all three datasets)
+│   │   └── Week1_Dataset_Exploration.knwf    exported workflow
+│   └── Dataset/
+│       ├── Raw/                              original BITRE workbooks (unchanged)
+│       ├── Processed/                        cleaned CSVs written by KNIME
+│       └── Data_Dictionary/
+├── Website/                                  D3.js data story (see Website/README.md)
 ├── Documentation/
-│
+│   ├── Analysis_Findings.md                  validated figures used in the story
+│   ├── Week11_Design_Draft.md                Week 11 design plan (and what changed)
+│   └── Design_Book_Figures/                  before/after screenshots for the design book
 └── README.md
 ```
 
@@ -204,47 +205,38 @@ DataVisualisation_Project/
 
 ### Week 1 – Dataset Exploration
 
-### Week 1 – Dataset Exploration
-
-- [x] Identify the official BITRE data source.
-- [x] Identify the three primary datasets.
-- [x] Identify the accompanying Data Dictionary.
-- [x] Download all datasets.
-- [x] Create the initial project directory structure.
-- [x] Begin inspecting the National Dataset using KNIME.
-- [x] Complete National Dataset inspection.
-- [x] Inspect State and Territory Dataset.
-- [ ] Inspect First Nations Dataset.
-- [ ] Complete cross-dataset comparison.
-- [ ] Identify potential research questions.
+- [x] Identify the official BITRE data source, the three datasets and the Data Dictionary.
+- [x] Download all datasets and create the project structure.
+- [x] Inspect the National, State and Territory, and First Nations datasets in KNIME.
+- [x] Complete the cross-dataset comparison (state totals sit 1.2–2.5% below national; category schemes differ).
+- [x] Identify research questions (one per chart, N1–N5, S1–S5, F1–F4).
 
 ### Week 2 – Data Story and Visualisation Design
 
-- [ ] Identify key analytical insights.
-- [ ] Define research questions.
-- [ ] Develop the data story.
-- [ ] Create website wireframes and storyboard.
-- [ ] Select appropriate chart types.
+- [x] Identify key analytical insights (`Documentation/Analysis_Findings.md`).
+- [x] Define research questions and the data story.
+- [x] Create website wireframes (Whimsical) and a storyboard.
+- [x] Select chart types (`Documentation/Week11_Design_Draft.md`).
 
 ### Week 3 – Website Development
 
-- [ ] Develop website structure.
-- [ ] Implement visualisations using D3.js.
-- [ ] Implement interactive features.
+- [x] Develop the website structure.
+- [x] Implement 14 visualisations with D3.js.
+- [x] Implement interactions: tooltips, toggles, linked state selection, keyboard access, data tables.
 
 ### Week 4 – Testing and Refinement
 
-- [ ] Test website functionality.
-- [ ] Conduct usability evaluation.
-- [ ] Collect user feedback.
-- [ ] Refine visualisations and interface.
+- [x] Test website functionality on desktop and a 375 px phone.
+- [x] Accessibility checks: contrast, keyboard, colour-blindness simulation, Lighthouse and axe.
+- [x] Usability walkthrough with AI-simulated personas (protocol ready for real participants).
+- [x] Refine visualisations and interface (F4 three versions, N3 redesign, plain-language rewrite).
 
 ### Week 5 – Finalisation
 
-- [ ] Complete the website.
-- [ ] Deploy the website.
-- [ ] Complete the Visualisation Design Book.
-- [ ] Review final submission requirements.
+- [x] Complete the website.
+- [x] Deploy the website (GitHub Pages).
+- [x] Complete the Visualisation Design Book.
+- [ ] KNIME: switch the reader and writer nodes from absolute `C:\Users\…` paths to workflow-relative `knime://knime.workflow/…` paths and re-export the `.knwf` with data (Dat).
 
 ## 9. Important Notes
 
@@ -259,3 +251,8 @@ DataVisualisation_Project/
 - Processed datasets should be stored separately from the original files in the Raw directory.
 - The State and Territory dataset has been investigated and exported as five individual CSV files, with an additional enhanced Sex dataset.
 - KNIME workflows should be retained alongside the processed datasets to support reproducibility.
+
+## 10. Use of Generative AI
+
+- **Pham Tien Dat:** ChatGPT Go, to help draft Visualisation Design Book text and collect sources. Drafts were edited and every source was checked.
+- **Tran Trung Tin:** Claude, to help build the D3 charts in different styles. Code that was drafted with Claude is marked with a `GenAI-assisted (Claude)` comment (for example `Website/js/charts/state-trends.js`, `Website/js/charts/motorcyclists.js`, `Website/js/interactions.js`); every chart was checked against the processed CSVs.
