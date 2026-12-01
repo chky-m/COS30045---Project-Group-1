@@ -12,8 +12,9 @@
                     <entry key="filterMode" type="xstring" value="FILE"/>
                     <config key="path">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
                     </config>
                     <entry key="includeSubfolders" type="xboolean" value="false"/>
                     <config key="filters">
@@ -127,11 +128,11 @@
                 </config>
             </config>
         </config>
-        <entry key="sourceId_Internals" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
+        <entry key="sourceId_Internals" type="xstring" value="state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
         <config key="transformationParameters">
             <config key="specs">
                 <config key="0">
-                    <entry key="sourceIdentifier" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
+                    <entry key="sourceIdentifier" type="xstring" value="state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
                     <config key="spec">
                         <config key="0">
                             <entry key="name" type="xstring" value="calendar year"/>
@@ -166,8 +167,9 @@
                     </config>
                     <config key="fsLocation">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="state-and-territory-hospitalisation-injury-publication-2023.xlsx"/>
                     </config>
                 </config>
             </config>
@@ -380,7 +382,7 @@
         <config key="styles"/>
     </config>
     <entry key="customDescription" type="xstring" isnull="true" value=""/>
-    <entry key="state" type="xstring" value="CONFIGURED"/>
+    <entry key="state" type="xstring" value="EXECUTED"/>
     <entry key="factory" type="xstring" value="org.knime.ext.poi3.node.io.filehandling.excel.reader.ExcelTableReaderNodeFactory"/>
     <entry key="node-name" type="xstring" value="Excel Reader"/>
     <entry key="node-bundle-name" type="xstring" value="KNIME POI (Excel) Plug-in"/>
@@ -397,16 +399,19 @@
         <config key="Data Table"/>
     </config>
     <entry key="name" type="xstring" value="Excel Reader"/>
-    <entry key="hasContent" type="xboolean" value="false"/>
+    <entry key="hasContent" type="xboolean" value="true"/>
     <entry key="isInactive" type="xboolean" value="false"/>
     <config key="ports">
         <config key="port_1">
             <entry key="index" type="xint" value="1"/>
-            <entry key="port_dir_location" type="xstring" isnull="true" value=""/>
+            <entry key="port_spec_class" type="xstring" value="org.knime.core.data.DataTableSpec"/>
+            <entry key="port_object_class" type="xstring" value="org.knime.core.node.BufferedDataTable"/>
+            <entry key="port_object_summary" type="xstring" value="Rows: 176, Cols: 6"/>
+            <entry key="port_dir_location" type="xstring" value="port_1"/>
         </config>
     </config>
     <config key="filestores">
         <entry key="file_store_location" type="xstring" isnull="true" value=""/>
-        <entry key="file_store_id" type="xstring" isnull="true" value=""/>
+        <entry key="file_store_id" type="xstring" value="ef8dd1b9-dceb-47a3-97b9-162a80758ad0"/>
     </config>
 </config>

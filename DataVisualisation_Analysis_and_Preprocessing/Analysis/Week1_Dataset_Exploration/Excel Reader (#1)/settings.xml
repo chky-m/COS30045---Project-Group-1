@@ -12,8 +12,9 @@
                     <entry key="filterMode" type="xstring" value="FILE"/>
                     <config key="path">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\hospitalisation_injury_publication_sep2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="hospitalisation_injury_publication_sep2023.xlsx"/>
                     </config>
                     <entry key="includeSubfolders" type="xboolean" value="false"/>
                     <config key="filters">
@@ -127,11 +128,11 @@
                 </config>
             </config>
         </config>
-        <entry key="sourceId_Internals" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\hospitalisation_injury_publication_sep2023.xlsx"/>
+        <entry key="sourceId_Internals" type="xstring" value="hospitalisation_injury_publication_sep2023.xlsx"/>
         <config key="transformationParameters">
             <config key="specs">
                 <config key="0">
-                    <entry key="sourceIdentifier" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\hospitalisation_injury_publication_sep2023.xlsx"/>
+                    <entry key="sourceIdentifier" type="xstring" value="hospitalisation_injury_publication_sep2023.xlsx"/>
                     <config key="spec">
                         <config key="0">
                             <entry key="name" type="xstring" value="Calendar year"/>
@@ -201,8 +202,9 @@
                     </config>
                     <config key="fsLocation">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\DataVisualisation_Project\Dataset\Raw\hospitalisation_injury_publication_sep2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="hospitalisation_injury_publication_sep2023.xlsx"/>
                     </config>
                 </config>
             </config>
@@ -640,6 +642,6 @@
     </config>
     <config key="filestores">
         <entry key="file_store_location" type="xstring" isnull="true" value=""/>
-        <entry key="file_store_id" type="xstring" value="91a6c33d-5d38-486d-b852-14c234341e66"/>
+        <entry key="file_store_id" type="xstring" value="c93c1e68-ae47-4699-829f-48459df819c8"/>
     </config>
 </config>

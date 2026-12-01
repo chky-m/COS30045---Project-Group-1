@@ -12,8 +12,9 @@
                     <entry key="filterMode" type="xstring" value="FILE"/>
                     <config key="path">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\COS30045---Project-Group-1\DataVisualisation_Analysis_and_Preprocessing\Dataset\Raw\First-Nations-hospitalised-injuries-2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="First-Nations-hospitalised-injuries-2023.xlsx"/>
                     </config>
                     <entry key="includeSubfolders" type="xboolean" value="false"/>
                     <config key="filters">
@@ -127,11 +128,11 @@
                 </config>
             </config>
         </config>
-        <entry key="sourceId_Internals" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\COS30045---Project-Group-1\DataVisualisation_Analysis_and_Preprocessing\Dataset\Raw\First-Nations-hospitalised-injuries-2023.xlsx"/>
+        <entry key="sourceId_Internals" type="xstring" value="First-Nations-hospitalised-injuries-2023.xlsx"/>
         <config key="transformationParameters">
             <config key="specs">
                 <config key="0">
-                    <entry key="sourceIdentifier" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\COS30045---Project-Group-1\DataVisualisation_Analysis_and_Preprocessing\Dataset\Raw\First-Nations-hospitalised-injuries-2023.xlsx"/>
+                    <entry key="sourceIdentifier" type="xstring" value="First-Nations-hospitalised-injuries-2023.xlsx"/>
                     <config key="spec">
                         <config key="0">
                             <entry key="name" type="xstring" value="Calendar year"/>
@@ -171,8 +172,9 @@
                     </config>
                     <config key="fsLocation">
                         <entry key="location_present" type="xboolean" value="true"/>
-                        <entry key="file_system_type" type="xstring" value="LOCAL"/>
-                        <entry key="path" type="xstring" value="C:\Users\tiend\OneDrive - Swinburne University\Semester_5\Data Visualization\COS30045---Project-Group-1\DataVisualisation_Analysis_and_Preprocessing\Dataset\Raw\First-Nations-hospitalised-injuries-2023.xlsx"/>
+                        <entry key="file_system_type" type="xstring" value="RELATIVE"/>
+                        <entry key="file_system_specifier" type="xstring" value="knime.workflow.data"/>
+                        <entry key="path" type="xstring" value="First-Nations-hospitalised-injuries-2023.xlsx"/>
                     </config>
                 </config>
             </config>
@@ -445,6 +447,6 @@
     </config>
     <config key="filestores">
         <entry key="file_store_location" type="xstring" isnull="true" value=""/>
-        <entry key="file_store_id" type="xstring" value="fdbb4cf0-5068-427e-9d55-ae24925de0f6"/>
+        <entry key="file_store_id" type="xstring" value="19250cf2-90fa-4f07-a093-fc49d294140d"/>
     </config>
 </config>
