@@ -31,7 +31,7 @@
     const H = m.top + ih + m.bottom, iw = W - m.left - m.right;
     const cyc = series.find((s) => s.key === "Pedal cyclist").values;
     const svg = U.svg(el, W, H,
-      `Line chart of national hospitalisations by road user, 2011 to 2021, ${mode === "index" ? "shown as change since 2011 (2011 = 100)" : "as counts"}. ` +
+      `Line chart of national hospitalisations by road user, 2011 to 2021, ${mode === "index" ? "compared with 2011, where 100 is the 2011 level and 200 would be twice as many" : "as counts"}. ` +
       `Pedal cyclists rose ${fmt.signed(cyc[cyc.length - 1].index2011 - 100)} (${fmt.int(cyc[0].hospitalisations)} to ${fmt.int(cyc[cyc.length - 1].hospitalisations)}), the fastest of any group. ` +
       `Pedestrians fell, mostly in 2020 and 2021.`);
     const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
@@ -47,8 +47,12 @@
     U.styleAxis(g.append("g").attr("transform", `translate(0,${ih})`)
       .call(d3.axisBottom(x).tickValues(narrow ? [2011, 2013, 2015, 2017, 2019, 2021] : d3.range(2011, 2022))
         .tickFormat((d) => (narrow ? `'${String(d).slice(2)}` : d)).tickSizeOuter(0)));
+    // GenAI-assisted (Claude): plain-words index wording here, in the tooltip and the screen-reader
+    //   label, added after usability survey feedback that "indexed values" were hard to follow.
     g.append("text").attr("class", "axis-title").attr("x", -m.left + 4).attr("y", -14)
-      .text(mode === "index" ? "Change since 2011 (2011 = 100)" : "Hospitalisations per year");
+      .text(mode === "index"
+        ? (narrow ? "Patients vs 2011 (2011 = 100)" : "Patients compared with 2011 (100 = the 2011 level, 200 = twice as many)")
+        : "Hospitalisations per year");
     U.axisTitle(g, iw / 2, ih + 38, "Year");
     if (mode === "index") {
       g.append("line").attr("x1", 0).attr("x2", iw).attr("y1", y(100)).attr("y2", y(100)).attr("stroke", "#9AA1AC").attr("stroke-width", 1);
@@ -97,7 +101,7 @@
         const cv = covid[best.s.key];
         U.tip.show(ev, `<div class="tt-title"><span class="tt-sw" style="background:${RC[best.s.key]}"></span>${best.s.key}, ${yr}</div>` +
           U.tip.row("Hospitalisations", fmt.int(best.d.hospitalisations)) +
-          U.tip.row("Change since 2011 (2011 = 100)", fmt.dec(best.d.index2011, 1)) +
+          U.tip.row("Compared with 2011 (100 = same)", fmt.dec(best.d.index2011, 1)) +
           `<div class="tt-note">Jan–Jun 2020 vs Jan–Jun 2019: <b>${fmt.signed(cv.pctChange)}</b> (${fmt.int(cv.h1_2019)} → ${fmt.int(cv.h1_2020)})</div>`);
       })
       .on("pointerleave", (ev) => { paint(focus); ring.attr("hidden", true); U.tip.hide(ev); });
