@@ -78,7 +78,7 @@
 
   /* ------------------------------------------------------------ legend + table */
   /**
-   * items: [{key, label, color, shape:"swatch"|"line"|"dot"|"ring"|"hatch"|"dash"}]
+   * items: [{key, label, color, shape:"swatch"|"line"|"dot"|"ring"|"hatch"|"dash", texture:"stripes"|"dots"}]
    * If onToggle is given, items render as buttons with aria-pressed (keyboard accessible).
    */
   U.legend = (el, items, { onToggle = null, active = null, label = "Legend" } = {}) => {
@@ -90,7 +90,7 @@
             .attr("aria-pressed", active === it.key ? "true" : "false")
             .on("click", () => onToggle(it.key))
         : wrap.append("span").attr("class", "legend-item");
-      node.append("span").attr("class", `key key-${it.shape || "swatch"}`)
+      node.append("span").attr("class", `key key-${it.shape || "swatch"}` + (it.texture ? ` tex-${it.texture}` : ""))
         .style("--c", it.color || U.C.navy).attr("aria-hidden", "true");
       node.append("span").text(it.label);
     });
@@ -109,7 +109,32 @@
     t.append("tbody").selectAll("tr").data(rows).join("tr").selectAll("td")
       .data((r) => columns.map((c) => ({ c, v: c.fmt ? c.fmt(r[c.key], r) : r[c.key] })))
       .join("td").attr("class", (d) => (d.c.num ? "num" : null)).text((d) => (d.v == null ? "n/a" : d.v));
+    tableScrollHint(el);
   };
+
+  // A "scroll sideways" line above a data table that is wider than its box (phones). The table
+  // sits in a closed <details>, so its width is only known once opened: a ResizeObserver rechecks
+  // whenever the box changes size, including on open and on rotation.
+  // GenAI-assisted (Claude): drafted with Claude, tested at 375 px and 1280 px by Tran Trung Tin.
+  const hintObserver = window.ResizeObserver ? new ResizeObserver((entries) => entries.forEach((e) => {
+    const el = e.target, hint = el.previousElementSibling;
+    if (hint && hint.classList.contains("table-hint")) hint.hidden = el.scrollWidth <= el.clientWidth + 1;
+  })) : null;
+  function tableScrollHint(el) {
+    if (!hintObserver) return;
+    if (!el.previousElementSibling || !el.previousElementSibling.classList.contains("table-hint")) {
+      const hint = document.createElement("p");
+      hint.className = "chart-note table-hint";
+      hint.hidden = true;
+      hint.textContent = "Scroll sideways to see every column →";
+      el.parentNode.insertBefore(hint, el);
+      hintObserver.observe(el);
+    }
+    // the columns change with the chart's toggles: recheck after the new table is laid out
+    requestAnimationFrame(() => {
+      el.previousElementSibling.hidden = el.scrollWidth <= el.clientWidth + 1;
+    });
+  }
 
   /* ------------------------------------------------------------ tooltip */
   // decorative for assistive tech: SVG aria-labels and the data tables are the accessible path
@@ -136,6 +161,9 @@
       if (event && (event.pointerType === "touch" || lastPointer === "touch") && event.type === "pointerleave") return;
       tipEl.hidden = true;
     },
+    /** Colour swatch for a tooltip title; textured like the mark when `texture` is given. */
+    swatch: (color, texture) =>
+      texture ? `<span class="tt-sw tex-${texture}" style="--c:${color}"></span>` : `<span class="tt-sw" style="background:${color}"></span>`,
     row: (k, v, swatch) =>
       `<div class="tt-row">${swatch ? `<span class="tt-sw" style="background:${swatch}"></span>` : ""}<span>${k}</span><b>${v}</b></div>`,
   };

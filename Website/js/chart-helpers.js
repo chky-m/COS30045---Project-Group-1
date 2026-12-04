@@ -1,6 +1,7 @@
 /* chart-helpers.js - SVG building blocks shared by the chart files (all drawn with D3).
  *   U.svg            creates an accessible <svg role="img" aria-label=...>
  *   U.hatch          diagonal-hatch <pattern> for break-affected marks
+ *   U.textureFill    a colour with light stripes or dots, for colours that merge under colour blindness
  *   U.breakMarker    dashed vertical rule with a ⚠ label (series breaks)
  *   U.textBg, U.note annotation text (with a page-coloured box behind it)
  *   U.axisTitle, U.styleAxis, U.clampTicks   axis styling
@@ -30,6 +31,43 @@
     p.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6)
       .attr("stroke", color).attr("stroke-width", 1.6).attr("stroke-opacity", 0.75);
     return `url(#${id})`;
+  };
+
+  /**
+   * Fill for a bar or segment: `color` alone when `kind` is empty, otherwise a <pattern> of that
+   * colour with light "stripes" or "dots" (see U.ROAD_USER_TEXTURE). The light marks only raise
+   * the contrast for the dark labels U.inkOn picks on these colours. `prefix` keeps pattern ids
+   * unique when several charts are on the page.
+   * GenAI-assisted (Claude): drafted with Claude; the colour pairs were checked with a
+   *   deuteranopia/protanopia simulation and the result reviewed in the browser by Tran Trung Tin.
+   */
+  U.textureFill = (svg, prefix, color, kind) => {
+    if (!kind) return color;
+    const id = `${prefix}-tex-${kind}`;
+    if (svg.select(`#${id}`).empty()) {
+      let defs = svg.select("defs");
+      if (defs.empty()) defs = svg.insert("defs", ":first-child");
+      const p = defs.append("pattern").attr("id", id).attr("patternUnits", "userSpaceOnUse")
+        .attr("width", 6).attr("height", 6);
+      p.append("rect").attr("width", 6).attr("height", 6).attr("fill", color);
+      if (kind === "stripes") {
+        p.attr("patternTransform", "rotate(45)");
+        p.append("line").attr("x1", 1.5).attr("y1", 0).attr("x2", 1.5).attr("y2", 6)
+          .attr("stroke", "#FFFFFF").attr("stroke-width", 1.6).attr("stroke-opacity", 0.5);
+      } else {
+        p.append("circle").attr("cx", 3).attr("cy", 3).attr("r", 1.3).attr("fill", "#FFFFFF").attr("fill-opacity", 0.6);
+      }
+    }
+    return `url(#${id})`;
+  };
+
+  /** Halo in the segment's own colour (seen at `opacity`) round labels on textured fills. */
+  U.textureHalo = (textSel, colorOf, opacityOf = () => 1) => {
+    textSel.filter((d) => colorOf(d)).each(function (d) {
+      const c = d3.rgb(colorOf(d)), o = opacityOf(d), mix = (v) => Math.round(v * o + 255 * (1 - o));
+      d3.select(this).style("stroke", d3.rgb(mix(c.r), mix(c.g), mix(c.b)).formatHex())
+        .style("stroke-width", "3px").style("stroke-linejoin", "round").style("paint-order", "stroke");
+    });
   };
 
   /** Dashed vertical rule with a small "⚠ label". `lines` may be a string or an array (multi-line). */

@@ -22,6 +22,8 @@
 .table-toggle { margin: 6px 0 0; font-size: 14px; }
 .table-toggle summary { cursor: pointer; color: var(--navy); font-weight: 600; padding: 6px 0; width: fit-content; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 0; }
+.table-hint { margin: 8px 0 0; font-style: normal; font-weight: 600; color: var(--ink-2); }
+.table-hint + .table-wrap { margin-top: 4px; }
 .data-table { border-collapse: collapse; font-size: 13px; width: 100%; min-width: 360px; background: var(--surface); }
 .data-table caption { text-align: left; font-weight: 600; padding: 0 0 6px; color: var(--ink-2); }
 .data-table th, .data-table td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
@@ -40,6 +42,10 @@
 .key-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
 .key-ring { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--c); background: #fff; }
 .key-dash { width: 18px; height: 0; border-top: 2px dashed var(--c); }
+/* textures that match U.roadUserFill, on legend keys and tooltip swatches */
+.tex-stripes { background: repeating-linear-gradient(45deg, rgba(255,255,255,.55) 0 1.5px, transparent 1.5px 4px), var(--c); }
+.tex-dots { background: radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.3px) 0 0 / 4px 4px, var(--c); }
+.key-swatch.tex-stripes, .key-swatch.tex-dots { width: 14px; height: 14px; }
 .key-hatch { width: 14px; height: 12px; border-radius: 2px; background: repeating-linear-gradient(45deg, var(--c) 0 1.5px, transparent 1.5px 5px); border: 1px solid #C9CDD3; }
 
 /* ------------------------------------------------------------ svg text + marks */

@@ -5,6 +5,7 @@
  * Data:     D.national.remotenessRoadUser (road-user mix, 2011-2021),
  *           national.remoteness (deathsPer1000 2011-2019, bedDaysPerCase1520 Jul 2015-Jun 2020)
  * Note:     the "Missing" residence group stays visible as its own row (QA m3).
+ *           Cyclist and pedestrian segments are textured as well as coloured (U.textureFill).
  */
 (function () {
   const { fmt, C, ROAD_USER_COLORS: RC } = U;
@@ -26,7 +27,7 @@
       return { area: a, segs, sev: sev[a] };
     });
 
-    U.legend(el, order.map((u) => ({ label: u, color: RC[u] })));
+    U.legend(el, order.map((u) => ({ label: u, color: RC[u], texture: U.ROAD_USER_TEXTURE[u] })));
 
     const labelH = 18, barH = narrow ? 26 : 30, rowH = labelH + barH + 18;
     const statW = narrow ? 92 : 240, bdX = 128;
@@ -56,14 +57,15 @@
       .text((d) => LABEL[d.area] + (d.area === "Missing" ? ` (${fmt.pct(d.sev.shareCases2011_2019)} of patients, ${fmt.pct(d.sev.shareDeaths2011_2019)} of deaths)` : ""));
     const seg = row.append("g").attr("transform", `translate(0,${labelH})`).selectAll("g").data((d) => d.segs).join("g");
     seg.append("rect").attr("x", (d) => x(d.x0) + 1).attr("width", (d) => Math.max(0, x(d.share) - 2)).attr("height", barH)
-      .attr("fill", (d) => RC[d.roadUser]).attr("rx", 2)
+      .attr("fill", (d) => U.textureFill(svg, "n5", RC[d.roadUser], U.ROAD_USER_TEXTURE[d.roadUser])).attr("rx", 2)
       .attr("fill-opacity", (d) => (d.area === "Missing" ? 0.55 : 1));
     seg.filter((d) => x(d.share) > (narrow ? 30 : 36)).append("text").attr("class", "seg-label")
       .attr("x", (d) => x(d.x0 + d.share / 2)).attr("y", barH / 2 + 4).attr("text-anchor", "middle")
-      .attr("fill", (d) => U.inkOn(RC[d.roadUser], d.area === "Missing" ? 0.55 : 1)).text((d) => Math.round(d.share) + "%");
+      .attr("fill", (d) => U.inkOn(RC[d.roadUser], d.area === "Missing" ? 0.55 : 1)).text((d) => Math.round(d.share) + "%")
+      .call(U.textureHalo, (d) => (U.ROAD_USER_TEXTURE[d.roadUser] ? RC[d.roadUser] : null), (d) => (d.area === "Missing" ? 0.55 : 1));
     seg.on("pointermove pointerdown", (ev, d) => {
       seg.classed("dim", (o) => o.roadUser !== d.roadUser);
-      U.tip.show(ev, `<div class="tt-title"><span class="tt-sw" style="background:${RC[d.roadUser]}"></span>${d.roadUser}</div>` +
+      U.tip.show(ev, `<div class="tt-title">${U.tip.swatch(RC[d.roadUser], U.ROAD_USER_TEXTURE[d.roadUser])}${d.roadUser}</div>` +
         U.tip.row("Where patients live", LABEL[d.area]) + U.tip.row("Hospitalisations", fmt.int(d.n)) + U.tip.row("Share of these patients", fmt.pct(d.share)));
     }).on("pointerleave", (ev) => { seg.classed("dim", false); U.tip.hide(ev); });
 

@@ -3,6 +3,7 @@
  * Creates window.U (shared chart toolkit) and window.Charts (chart registry), then adds:
  *   U.fmt              number formatters (thousands, %, signed %, decimals)
  *   U.ROAD_USER_COLORS one colour per road user, the same in every chart
+ *   U.ROAD_USER_TEXTURE texture for the road users whose colours merge under colour blindness
  *   U.C                semantic colours (navy volume, crimson severity, context grey, ...)
  *   U.divergingColor   S1 growth scale;  U.inkOn  dark or white text for a fill colour
  *   U.STATE_NAMES      full state and territory names
@@ -38,6 +39,11 @@
     Pedestrian: "#D55E00",
     Other: "#8C8C8C",
   };
+  // Under simulated deuteranopia (Machado et al., 2009) cyclist green and "Other" grey are
+  // only 9.6 apart (CIE ΔE), and motorcyclist amber and pedestrian vermillion 18.3; every other
+  // pair is above 24. One colour of each pair also gets a texture, so colour is not the only cue
+  // in bars and legends (WCAG 1.4.1).
+  U.ROAD_USER_TEXTURE = { "Pedal cyclist": "stripes", Pedestrian: "dots" };
   U.C = {
     navy: "#1F3A5F",      // hospitalisations, single series, highlight
     crimson: "#A1283B",   // deaths / severity only
