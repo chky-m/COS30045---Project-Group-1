@@ -88,6 +88,8 @@ h1 { font: 700 clamp(40px, 7vw, 64px)/1.04 var(--serif); letter-spacing: -0.02em
 .prose { font-size: 18px; margin: 0 0 16px; }
 .transition { max-width: var(--prose); margin: 56px auto 32px; padding: 0 20px; text-align: center; }
 .transition span { display: inline-block; font: italic 600 clamp(20px, 3vw, 26px)/1.35 var(--serif); color: var(--navy); padding: 20px 0; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
+/* one line between two charts in a section: what the last chart found, and what the next one asks */
+.bridge { max-width: var(--prose); margin: 40px auto 0; padding: 12px 20px 0; text-align: center; font: italic 500 17px/1.45 var(--serif); color: var(--ink-2); border-top: 1px solid var(--rule); }
 
 /* ------------------------------------------------------------ chart blocks */
 .chart-block { margin: 64px 0 0; }
@@ -152,6 +154,7 @@ h1 { font: 700 clamp(40px, 7vw, 64px)/1.04 var(--serif); letter-spacing: -0.02em
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .wrap, .wrap-wide, .transition { padding: 0 16px; }
+  .bridge { padding-left: 16px; padding-right: 16px; }
   .hero { padding: 48px 0 44px; }
   .stat-row { grid-template-columns: 1fr; }
   .part { padding: 56px 0 16px; }

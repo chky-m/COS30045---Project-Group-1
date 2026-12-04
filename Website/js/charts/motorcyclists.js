@@ -12,7 +12,8 @@
  *   focus-first segment order. Reviewed and checked against first_nations_road_user.csv and
  *   first_nations_counterparty.csv by Tran Trung Tin.
  * Accessibility: the focus segment is outlined and labelled in bold, values are printed inside
- *   segments that fit, and the same numbers are in the data table (WCAG 1.4.1, 1.1.1).
+ *   segments that fit, cyclists, pedestrians and "no other vehicle" are textured (U.textureFill), and the same
+ *   numbers are in the data table (WCAG 1.4.1, 1.1.1).
  */
 (function () {
   const { fmt, ROAD_USER_COLORS: RC } = U;
@@ -25,7 +26,7 @@
     roadUser: {
       key: "roadUserMix", order: "roadUserOrder", noun: "road user",
       title: "Share of patients by road user (%)",
-      colors: RC, focus: "Motorcyclist",
+      colors: RC, textures: U.ROAD_USER_TEXTURE, focus: "Motorcyclist",
       label: (c) => c,
       note: (c) => (c === "Other" ? "Everyone else: bus, truck and van occupants and unknown road users, including small numbers withheld for privacy." : ""),
     },
@@ -33,6 +34,8 @@
       key: "counterpartyMix", order: "counterpartyOrder", noun: "crash type",
       title: "Share of patients by what the crash involved (%)",
       colors: { "Car, pick-up truck or van": "#0072B2", "Non-collision transport accident": "#CC79A7", "Fixed or stationary object": "#8C6D31", Other: "#8C8C8C" },
+      // pink and "Other" grey are only 8.5 apart (CIE ΔE) under simulated deuteranopia
+      textures: { "Non-collision transport accident": "stripes" },
       focus: "Non-collision transport accident",
       label: (c) => ({ "Car, pick-up truck or van": "Car, pick-up or van", "Non-collision transport accident": "No other vehicle", "Fixed or stationary object": "Fixed object" }[c] || c),
       note: () => "",
@@ -70,7 +73,8 @@
   function render(el, D, opts, scheme) {
     const W = opts.width, narrow = U.isNarrow(W);
     const { S, cats, series, bars } = build(D, scheme);
-    U.legend(el, cats.map((c) => ({ label: S.label(c), color: S.colors[c], shape: "swatch" })));
+    const tex = (c) => S.textures[c];
+    U.legend(el, cats.map((c) => ({ label: S.label(c), color: S.colors[c], shape: "swatch", texture: tex(c) })));
 
     const yearW = 44, barH = narrow ? 30 : 36, bandH = narrow ? 22 : 26, groupTitle = 26, groupGap = 22;
     const m = { top: 6, right: narrow ? 8 : 12, bottom: 48, left: yearW };
@@ -119,7 +123,8 @@
     bar.append("text").attr("class", "row-label").attr("x", -8).attr("y", barH / 2 + 4).attr("text-anchor", "end").text((b) => b.year);
     const seg = bar.selectAll("g").data((b) => b.segs).join("g").attr("class", "f4-seg");
     seg.append("rect").attr("x", (d) => x(d.x0)).attr("width", (d) => Math.max(0, x(d.x1) - x(d.x0)))
-      .attr("y", 0).attr("height", barH).attr("fill", (d) => S.colors[d.cat])
+      .attr("y", 0).attr("height", barH)
+      .attr("fill", (d) => U.textureFill(svg, "f4", S.colors[d.cat], tex(d.cat)))
       .attr("stroke", "#FBFAF7").attr("stroke-width", 1.5);
     // value inside the segment when it fits; the focus segment's label is bold
     seg.filter((d) => x(d.x1) - x(d.x0) >= (narrow ? 30 : 34)).append("text")
@@ -127,7 +132,8 @@
       .attr("text-anchor", "middle").style("pointer-events", "none").style("stroke", "none")
       .style("font-weight", (d) => (d.cat === S.focus ? 700 : 600))
       .attr("fill", (d) => U.inkOn(S.colors[d.cat]))
-      .text((d) => Math.round(d.share) + "%");
+      .text((d) => Math.round(d.share) + "%")
+      .call(U.textureHalo, (d) => (tex(d.cat) ? S.colors[d.cat] : null));
     // outline the focus segment so the eye goes to it first
     seg.filter((d) => d.cat === S.focus).append("rect").attr("x", (d) => x(d.x0) + 1).attr("y", 1)
       .attr("width", (d) => Math.max(0, x(d.x1) - x(d.x0) - 2)).attr("height", barH - 2)
@@ -138,7 +144,7 @@
       seg.classed("dim", (o) => o.cat !== d.cat);
       band.attr("fill-opacity", (o) => (o.cat === d.cat ? 0.4 : 0.05));
       const s = d.s, peer = series.find((o) => o.pop !== s.pop && o.cat === s.cat);
-      U.tip.show(ev, `<div class="tt-title"><span class="tt-sw" style="background:${S.colors[s.cat]}"></span>${S.label(s.cat)} · ${POP_LABEL[s.pop]}</div>` +
+      U.tip.show(ev, `<div class="tt-title">${U.tip.swatch(S.colors[s.cat], tex(s.cat))}${S.label(s.cat)} · ${POP_LABEL[s.pop]}</div>` +
         U.tip.row("2011", `${fmt.pct(s.v[0].share)} (${fmt.int(s.v[0].n)})`) +
         U.tip.row("2021", `${fmt.pct(s.v[1].share)} (${fmt.int(s.v[1].n)})`) +
         U.tip.row("Change", ch(s.change)) +
